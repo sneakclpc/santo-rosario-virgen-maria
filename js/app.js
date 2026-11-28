@@ -571,6 +571,7 @@
     $("#progreso").parentElement.setAttribute("aria-valuenow", String(pct));
 
     pintarEstado();
+    pintarBotonVoz();
     if (config.audio) leerPasoEnVoz();
     if (enSala()) return; // en grupo no se guarda «continuar donde ibas»
     if (ultimo) store.del("rosario.progreso");
@@ -595,6 +596,7 @@
     disponible: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
     turno: 0,
     bloqueo: null,
+    indice: 0, // índice en la cola del trozo que se está leyendo (para continuar tras una pausa)
 
     voces() {
       if (!this.disponible) return [];
@@ -623,10 +625,11 @@
     },
 
     // segmentos: textos que se leen y números que son pausas en milisegundos
-    hablar(segmentos, alTerminar) {
+    hablar(segmentos, alTerminar, desde) {
       if (!this.disponible) return;
       this.parar();
       const mio = ++this.turno;
+      this.indice = 0;
       // Se juntan frases hasta ~180 letras: menos cortes entre frases, que algunos equipos
       // Bluetooth aprovechan para «dormirse» y comerse el inicio de la siguiente.
       const cola = [];
@@ -640,10 +643,11 @@
         if (bloque) cola.push(bloque);
       });
       const vozElegida = this.elegida();
-      let i = 0;
+      let i = Math.min(Math.max(0, desde || 0), cola.length);
       const siguienteTrozo = () => {
         if (mio !== this.turno) return;
         if (i >= cola.length) { if (alTerminar) alTerminar(); return; }
+        this.indice = i;
         const item = cola[i++];
         if (typeof item === "number") { setTimeout(siguienteTrozo, item); return; }
         const u = new SpeechSynthesisUtterance(item);
@@ -774,10 +778,15 @@
     },
   };
 
-  function leerPasoEnVoz() {
+  // Dónde se pausó la voz ({ paso, indice }), para continuar desde la misma frase
+  let vozPausada = null;
+  let pasoEnVoz = null; // paso que la voz está leyendo (o leyó por última vez)
+
+  function leerPasoEnVoz(desde) {
     if (!config.audio || $("#rezo").hidden) return;
     const pasoLeido = actual;
     const p = pasos[actual];
+    pasoEnVoz = p;
     multimedia.asegurar();
     multimedia.mostrar(
       p.oracion ? ORACIONES[p.oracion].titulo : $("#contenido h2") ? $("#contenido h2").textContent : "Santo Rosario",
@@ -787,29 +796,51 @@
       if (config.autoAvance && puedoMover() && actual === pasoLeido && actual < pasos.length - 1) {
         setTimeout(() => { if (config.audio && puedoMover() && actual === pasoLeido) ir(actual + 1); }, 900);
       }
-    });
+    }, desde);
   }
+
+  // Iconos del botón de voz (el texto se oculta en el teléfono)
+  const ICONOS_VOZ = {
+    escuchar: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    pausar: '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>',
+    continuar: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  };
 
   function pintarBotonVoz() {
     const b = $("#btnVoz");
     if (!voz.disponible) { b.hidden = true; return; }
+    const enPausa = !config.audio && !!vozPausada && vozPausada.paso === (pasos && pasos[actual]);
+    const estado = config.audio ? "pausar" : enPausa ? "continuar" : "escuchar";
+    const etiqueta = { pausar: "Pausar", continuar: "Continuar", escuchar: "Escuchar" }[estado];
+    const aria = {
+      pausar: "Pausar la voz",
+      continuar: "Continuar la lectura donde se pausó",
+      escuchar: "Escuchar en voz alta",
+    }[estado];
     b.setAttribute("aria-pressed", config.audio ? "true" : "false");
-    b.querySelector("span").textContent = config.audio ? "Silenciar" : "Escuchar";
+    b.setAttribute("aria-label", aria);
+    b.querySelector("svg").innerHTML = ICONOS_VOZ[estado];
+    b.querySelector("span").textContent = etiqueta;
     b.classList.toggle("activo", !!config.audio);
   }
 
   function alternarVoz() {
     config.audio = !config.audio;
     guardarConfig();
-    pintarBotonVoz();
     voz.mantenerPantalla(config.audio);
     if (config.audio) {
+      // Si se pausó en este mismo paso, sigue desde la frase en que se quedó
+      const desde = vozPausada && vozPausada.paso === pasos[actual] ? vozPausada.indice : 0;
+      vozPausada = null;
       multimedia.activar();
-      leerPasoEnVoz();
+      leerPasoEnVoz(desde);
     } else {
+      const enRezo = !$("#rezo").hidden;
+      vozPausada = enRezo && pasoEnVoz === pasos[actual] ? { paso: pasos[actual], indice: voz.indice } : null;
       voz.parar();
       multimedia.desactivar();
     }
+    pintarBotonVoz();
   }
 
   // Prueba para el carro: primero un sonido normal (como la música) y luego la voz.
