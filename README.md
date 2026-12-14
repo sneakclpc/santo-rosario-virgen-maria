@@ -8,7 +8,6 @@ Sitio estático (HTML, CSS y JavaScript, sin dependencias) publicado con GitHub 
 - **Misterios del día** propuestos automáticamente (lunes y sábado Gozosos; martes y viernes Dolorosos; miércoles y domingo Gloriosos; jueves Luminosos), con la opción de elegir otros o el **Rosario completo** (20 misterios).
 - **Cada misterio** trae su cita bíblica con enlace a la Biblia de Navarra, una síntesis del pasaje, el fruto del misterio y una meditación, breve (un párrafo) o **profunda** (tres párrafos: contemplar la escena, el sentido del misterio y su aplicación a la vida).
 - **Oraciones opcionales:** Señor ábreme los labios, Acto de contrición, Credo, Oración de Fátima, jaculatoria, intenciones del Papa, Salve, Letanías Lauretanas, Bajo tu amparo, Consagración «Oh Señora mía», Acordaos, Bendita sea tu pureza, San Miguel y la oración final.
-- **Modo guía y respuesta** para rezar en familia, en grupo o en el carro: la voz dice la primera parte y deja la pausa para responder.
 - **Lectura en voz alta** con la voz del dispositivo, avance automático y pantalla siempre encendida.
 - **Rezar en grupo:** quien crea la sala comparte un código QR; los demás esperan hasta que empiece y luego todos ven la misma oración y la misma cuenta. El anfitrión puede pasar la guía a otra persona.
 - **Tamaño de letra** ajustable, **modo noche**, botón **Compartir**, uso con teclado (← →) y funcionamiento **sin conexión**.

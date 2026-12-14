@@ -62,26 +62,16 @@ const ORACIONES = {
       "Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, " +
       "el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.",
   },
-  // `responde: true`: en el modo guía y respuesta, la primera parte (hasta el salto de línea)
-  // la dice quien guía y el resto lo responden todos.
   padrenuestro: {
     titulo: "Padre Nuestro",
-    responde: true,
     texto:
       "Padre nuestro que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; " +
       "hágase tu voluntad en la tierra como en el cielo.\n" +
       "Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros " +
       "perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.",
-    // Variante usada en muchos países de Latinoamérica
-    textoLatam:
-      "Padre nuestro que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; " +
-      "hágase tu voluntad en la tierra como en el cielo.\n" +
-      "Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros " +
-      "perdonamos a los que nos ofenden; no nos dejes caer en tentación, y líbranos del mal. Amén.",
   },
   avemaria: {
     titulo: "Ave María",
-    responde: true,
     texto:
       "Dios te salve, María, llena eres de gracia; el Señor es contigo. " +
       "Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\n" +
@@ -89,7 +79,6 @@ const ORACIONES = {
   },
   gloria: {
     titulo: "Gloria",
-    responde: true,
     texto:
       "Gloria al Padre, y al Hijo, y al Espíritu Santo.\n" +
       "Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.",

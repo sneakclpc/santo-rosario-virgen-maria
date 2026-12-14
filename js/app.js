@@ -30,18 +30,12 @@
       { id: "sanMiguel", label: "Oración a San Miguel", def: false },
       { id: "oracionFinal", label: "Oración final del Rosario", def: true },
     ]},
-    { grupo: "Rezar con otros o en el carro", items: [
-      { id: "guia", label: "Modo guía y respuesta: una parte la dice quien guía y la otra la responden todos", def: false },
-    ]},
     { grupo: "Escuchar en voz alta", id: "grupoVoz", items: [
       { id: "audio", label: "Leer las oraciones en voz alta", def: false },
       { id: "autoAvance", label: "Avanzar solo al terminar cada oración (manos libres)", def: true },
     ]},
     { grupo: "Pantalla", id: "grupoPantalla", items: [
       { id: "noche", label: "Modo noche (colores suaves y oscuros)", def: false },
-    ]},
-    { grupo: "Texto del Padre Nuestro", items: [
-      { id: "latam", label: "«No nos dejes caer en tentación» (uso de Latinoamérica). Apagado: «en la tentación», como el Compendio del Catecismo", def: false },
     ]},
   ];
 
@@ -397,7 +391,7 @@
 
   function textoOracion(clave) {
     const o = ORACIONES[clave];
-    return config.latam && o.textoLatam ? o.textoLatam : o.texto;
+    return o.texto;
   }
 
   // Texto que se reza en el paso: en las tres primeras Avemarías el saludo
@@ -408,21 +402,7 @@
     return t;
   }
 
-  function partesGuia(p) {
-    const t = textoPaso(p);
-    const i = t.indexOf("\n");
-    if (!config.guia || !ORACIONES[p.oracion].responde || i < 0) return null;
-    return { guia: t.slice(0, i), todos: t.slice(i + 1) };
-  }
-
   function htmlOracion(p) {
-    const g = partesGuia(p);
-    if (g) {
-      return `<div class="oracion modo-guia">
-          <p><span class="quien">Guía</span>${esc(g.guia)}</p>
-          <p class="todos"><span class="quien">Todos</span>${esc(g.todos)}</p>
-        </div>`;
-    }
     return `<div class="oracion">${parrafos(textoPaso(p))}</div>`;
   }
 
@@ -484,7 +464,8 @@
     if (p.cierre) partes.push(`Final del ${nombreMisterio(p.misterio, p.grupo)}`);
     else if (p.misterio !== undefined) partes.push(nombreMisterio(p.misterio, p.grupo));
     else if (p.fase) partes.push(p.fase);
-    if (p.contador) partes.push(`${o.titulo} ${p.contador[0]} de ${p.contador[1]}`);
+    // Espacios que no se cortan: «Ave María 4 de 10» nunca se parte en dos líneas
+    if (p.contador) partes.push(`${o.titulo} ${p.contador[0]} de ${p.contador[1]}`.replace(/ /g, " "));
     return partes.join(" · ");
   }
 
@@ -592,6 +573,9 @@
   /* =========================================================
      Voz (lectura en voz alta con la voz del dispositivo)
      ========================================================= */
+  // Idioma preferido para la voz: el del dispositivo si es español; si no, español latinoamericano
+  const IDIOMA = /^es\b/i.test(navigator.language || "") ? navigator.language : "es-419";
+  const region = (lang) => String(lang || "").split(/[-_]/)[1] || "";
   const voz = {
     disponible: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
     turno: 0,
@@ -607,7 +591,8 @@
       const vs = this.voces();
       return (
         vs.find((v) => v.name === config.voz) ||
-        vs.find((v) => (config.latam ? /es[-_](MX|US|419|VE|CO|AR|CL|PE)/i : /es[-_]ES/i).test(v.lang)) ||
+        vs.find((v) => region(v.lang) === region(IDIOMA)) ||
+        vs.find((v) => /es[-_](MX|US|419|VE|CO|AR|CL|PE)/i.test(v.lang)) ||
         vs[0] || null
       );
     },
@@ -652,7 +637,7 @@
         if (typeof item === "number") { setTimeout(siguienteTrozo, item); return; }
         const u = new SpeechSynthesisUtterance(item);
         if (vozElegida) u.voice = vozElegida;
-        u.lang = vozElegida ? vozElegida.lang : config.latam ? "es-MX" : "es-ES";
+        u.lang = vozElegida ? vozElegida.lang : IDIOMA;
         u.rate = Number(config.velocidad) || 1;
         u.onend = () => setTimeout(siguienteTrozo, 180);
         u.onerror = () => { if (mio === this.turno) setTimeout(siguienteTrozo, 180); };
@@ -679,12 +664,6 @@
     },
   };
 
-  // Tiempo para que la persona responda en voz alta en el modo guía
-  function pausaPara(texto) {
-    const palabras = texto.split(/\s+/).filter(Boolean).length;
-    return Math.round((palabras * 430) / (Number(config.velocidad) || 1) + 700);
-  }
-
   function textoHablado(p) {
     if (p.tipo === "intro") {
       const intencion = config.intencion.trim();
@@ -704,18 +683,13 @@
       const seg = [];
       LETANIAS.forEach((g) => {
         const lineas = g.respuesta ? g.lineas.map((l) => [l, g.respuesta]) : g.lineas;
-        lineas.forEach(([v, r]) => {
-          if (config.guia) seg.push(v + ".", pausaPara(r));
-          else seg.push(`${v}, ${r}.`);
-        });
+        lineas.forEach(([v, r]) => seg.push(`${v}, ${r}.`));
       });
       return seg;
     }
     if (p.tipo === "fin") return ["Bendito sea Dios. Has terminado el Santo Rosario. A Jesús por María."];
     const seg = p.nota ? [p.nota + "."] : [];
-    const g = partesGuia(p);
-    if (g) seg.push(g.guia, pausaPara(g.todos));
-    else seg.push(textoPaso(p));
+    seg.push(textoPaso(p));
     return seg;
   }
 
@@ -1150,7 +1124,7 @@
 
   // Opciones que fija el anfitrión: así todos rezan exactamente la misma secuencia
   const CLAVES_SALA = ["misterios", "apertura", "contricion", "credo", "meditaciones", "profunda", "fatima", "jaculatoria",
-    "papa", "salve", "letanias", "guia", "latam"].concat(FINALES);
+    "papa", "salve", "letanias"].concat(FINALES);
 
   const sala = {
     codigo: null,
