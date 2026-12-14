@@ -227,16 +227,30 @@
     const f = el("filter", { id: "sombra", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
     el("feDropShadow", { dx: "0", dy: "1.2", stdDeviation: "1.2", "flood-color": "#8a7a5a", "flood-opacity": "0.35" }, f);
 
-    const cx = 200, cy = 215, rx = 170, ry = 176;
+    // Lazo en forma de gota, como cuelga un rosario de verdad: redondo arriba
+    // y con los dos hilos juntándose abajo, en la medalla.
+    const cx = 200, cy = 215, rx = 214, ry = 176;
+    const curva = (u) => [cx + rx * Math.sin(u) * Math.sin(u / 2), cy + ry * Math.cos(u)];
+    // Se recorre por longitud de arco para que las cuentas queden a la misma distancia
+    const N = 1200, pts = [], largo = [0];
+    for (let i = 0; i <= N; i++) pts.push(curva((i / N) * Math.PI * 2));
+    for (let i = 1; i <= N; i++) largo.push(largo[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const L = largo[N];
+    const enLargo = (s) => {
+      let i = 1;
+      while (i < N && largo[i] < s) i++;
+      const a = (s - largo[i - 1]) / (largo[i] - largo[i - 1] || 1);
+      return [pts[i - 1][0] + a * (pts[i][0] - pts[i - 1][0]), pts[i - 1][1] + a * (pts[i][1] - pts[i - 1][1])];
+    };
 
-    // Nuestra Señora de Fátima en el centro del rosario
+    // Nuestra Señora en el centro del rosario, en la parte ancha del lazo
     el("image", {
-      href: "img/virgen-fatima.svg", x: cx - 98, y: cy - 147, width: 196, height: 294,
+      href: "img/virgen-fatima.svg", x: cx - 86, y: 52, width: 172, height: 258,
       class: "virgen", "aria-hidden": "true",
     }, svg);
 
-    // Cadena del círculo
-    el("ellipse", { cx, cy, rx, ry, class: "cadena" }, svg);
+    // Cadena del lazo
+    el("path", { d: "M" + pts.map(([x, y]) => x.toFixed(1) + " " + y.toFixed(1)).join(" L") + " Z", class: "cadena" }, svg);
 
     // Orden de las cuentas en el círculo, saliendo de la medalla
     const lazo = [];
@@ -246,15 +260,13 @@
     }
     const peso = (c) => (c.grande ? 1.8 : 1);
     const total = lazo.reduce((a, c) => a + peso(c), 0);
-    const hueco = 0.2; // radianes libres alrededor de la medalla
-    const rango = Math.PI * 2 - hueco * 2;
+    const hueco = 26; // largo de cadena libre a cada lado de la medalla
+    const rango = L - hueco * 2;
     let acc = 0;
     lazo.forEach((c) => {
       const centro = acc + peso(c) / 2;
       acc += peso(c);
-      const t = hueco + (centro / total) * rango;
-      c.x = cx + rx * Math.sin(t);
-      c.y = cy + ry * Math.cos(t);
+      [c.x, c.y] = enLargo(hueco + (centro / total) * rango);
     });
 
     // Colgante: cadena vertical
