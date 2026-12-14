@@ -263,6 +263,22 @@ const LETANIAS = [
   },
 ];
 
+/* Las Letanías se leen en voz alta en unos pocos trozos de hasta ~800 letras
+   (así están grabadas con voz natural: tools/voz-natural.js usa esta misma función). */
+function trozosLetanias() {
+  const trozos = [];
+  let actual = "";
+  LETANIAS.forEach((g) => {
+    (g.respuesta ? g.lineas.map((l) => [l, g.respuesta]) : g.lineas).forEach(([v, r]) => {
+      const linea = `${v}, ${r}.`;
+      if (actual && actual.length + 1 + linea.length > 800) { trozos.push(actual); actual = ""; }
+      actual = actual ? actual + " " + linea : linea;
+    });
+  });
+  if (actual) trozos.push(actual);
+  return trozos;
+}
+
 /* Día de la semana (0 = domingo) → misterios que propone la Iglesia */
 const MISTERIOS_POR_DIA = ["gloriosos", "gozosos", "dolorosos", "gloriosos", "luminosos", "dolorosos", "gozosos"];
 

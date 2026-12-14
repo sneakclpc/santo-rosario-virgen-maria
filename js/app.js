@@ -628,6 +628,10 @@
     turno: 0,
     bloqueo: null,
     indice: 0, // índice en la cola del trozo que se está leyendo (para continuar tras una pausa)
+    reproductor: null, // UN solo <audio> para todas las grabaciones (en iPhone solo suena sin toque nuevo el que ya sonó tras un toque)
+    fallidos: new Set(), // grabaciones que no se pudieron reproducir: se leen con la voz del teléfono
+    enGrabacion: false, // el item en curso es una grabación
+    precargados: new Map(),
 
     voces() {
       if (!this.disponible) return [];
@@ -656,9 +660,9 @@
         .filter(Boolean);
     },
 
-    // segmentos: textos que se leen y números que son pausas en milisegundos
-    hablar(segmentos, alTerminar, desde) {
-      if (!this.disponible) return;
+    // segmentos: textos que se leen y números que son pausas en milisegundos.
+    // Los textos con grabación (VOZ_NATURAL) suenan con la voz natural; el resto, con la del dispositivo.
+    hablar(segmentos, alTerminar, desde, segundo) {
       this.parar();
       const mio = ++this.turno;
       this.indice = 0;
@@ -667,6 +671,8 @@
       const cola = [];
       [].concat(segmentos).forEach((s) => {
         if (typeof s === "number") { cola.push(s); return; }
+        const archivo = this.grabacion(s);
+        if (archivo) { cola.push({ archivo, texto: s }); return; }
         let bloque = "";
         this.trozos(s).forEach((t) => {
           if (bloque && bloque.length + t.length > 180) { cola.push(bloque); bloque = ""; }
@@ -676,26 +682,100 @@
       });
       const vozElegida = this.elegida();
       let i = Math.min(Math.max(0, desde || 0), cola.length);
+      let retomar = Number(segundo) > 0 ? Number(segundo) : 0; // solo afecta al primer item
       const siguienteTrozo = () => {
         if (mio !== this.turno) return;
-        if (i >= cola.length) { if (alTerminar) alTerminar(); return; }
+        if (i >= cola.length) { this.enGrabacion = false; if (alTerminar) alTerminar(); return; }
         this.indice = i;
         const item = cola[i++];
+        const desdeSegundo = retomar;
+        retomar = 0;
+        this.enGrabacion = false;
         if (typeof item === "number") { setTimeout(siguienteTrozo, item); return; }
-        const u = new SpeechSynthesisUtterance(item);
-        if (vozElegida) u.voice = vozElegida;
-        u.lang = vozElegida ? vozElegida.lang : IDIOMA;
-        u.rate = Number(config.velocidad) || 1;
-        u.onend = () => setTimeout(siguienteTrozo, 180);
-        u.onerror = () => { if (mio === this.turno) setTimeout(siguienteTrozo, 180); };
-        speechSynthesis.speak(u);
+        if (typeof item === "string") {
+          if (!this.disponible) { siguienteTrozo(); return; }
+          const u = new SpeechSynthesisUtterance(item);
+          if (vozElegida) u.voice = vozElegida;
+          u.lang = vozElegida ? vozElegida.lang : IDIOMA;
+          u.rate = Number(config.velocidad) || 1;
+          u.onend = () => setTimeout(siguienteTrozo, 180);
+          u.onerror = () => { if (mio === this.turno) setTimeout(siguienteTrozo, 180); };
+          speechSynthesis.speak(u);
+          return;
+        }
+        // Grabación de voz natural
+        if (!this.reproductor) {
+          this.reproductor = new Audio();
+          this.reproductor.preload = "auto";
+          this.reproductor.setAttribute("playsinline", "");
+        }
+        const r = this.reproductor;
+        this.enGrabacion = true;
+        if (r.getAttribute("src") !== item.archivo) r.src = item.archivo;
+        r.playbackRate = Number(config.velocidad) || 1;
+        r.preservesPitch = true;
+        if ("webkitPreservesPitch" in r) r.webkitPreservesPitch = true;
+        if ("mozPreservesPitch" in r) r.mozPreservesPitch = true;
+        const colocar = () => { try { r.currentTime = desdeSegundo > 0 ? Math.max(0, desdeSegundo - 1) : 0; } catch (e) { /* aún sin metadatos */ } };
+        if (desdeSegundo > 0 && r.readyState < 1) r.addEventListener("loadedmetadata", colocar, { once: true });
+        else colocar();
+        let fallo = false;
+        const fallar = () => {
+          if (fallo || mio !== this.turno) return;
+          fallo = true;
+          this.fallidos.add(item.archivo);
+          this.enGrabacion = false;
+          multimedia.grabacion(false);
+          // Esa frase la lee la voz del teléfono
+          cola.splice(i - 1, 1, ...(this.disponible ? this.trozos(item.texto) : []));
+          i -= 1;
+          siguienteTrozo();
+        };
+        r.onended = () => {
+          if (mio !== this.turno) return;
+          multimedia.grabacion(false);
+          setTimeout(siguienteTrozo, 180);
+        };
+        r.onerror = fallar;
+        multimedia.grabacion(true);
+        const p = r.play();
+        if (p && p.catch) p.catch(fallar);
       };
       siguienteTrozo();
+    },
+
+    // Archivo grabado para un texto (búsqueda exacta), o null si no hay o falló
+    grabacion(texto) {
+      if (typeof VOZ_NATURAL === "undefined") return null;
+      const archivo = VOZ_NATURAL[texto];
+      return archivo && !this.fallidos.has(archivo) ? archivo : null;
+    },
+
+    // Segundo de la grabación en curso (0 si lo que suena es la voz del dispositivo)
+    segundo() {
+      return this.enGrabacion && this.reproductor ? this.reproductor.currentTime : 0;
+    },
+
+    // Descarga por adelantado las grabaciones de los siguientes pasos: sin silencio entre ellos
+    precargar(segmentos) {
+      [].concat(segmentos).forEach((s) => {
+        const archivo = typeof s === "string" ? this.grabacion(s) : null;
+        // (la que ya está cargando el reproductor no se pide dos veces)
+        if (!archivo || this.precargados.has(archivo) || (this.reproductor && this.reproductor.getAttribute("src") === archivo)) return;
+        const a = new Audio();
+        a.preload = "auto";
+        a.src = archivo;
+        this.precargados.set(archivo, a);
+        if (this.precargados.size > 6) this.precargados.delete(this.precargados.keys().next().value);
+      });
     },
 
     parar() {
       this.turno++;
       if (this.disponible) speechSynthesis.cancel();
+      if (this.reproductor) this.reproductor.pause();
+      this.enGrabacion = false;
+      multimedia.grabacion(false);
     },
 
     async mantenerPantalla(activo) {
@@ -720,20 +800,14 @@
     }
     if (p.tipo === "misterio") {
       const mis = MISTERIOS[p.grupo].lista[p.misterio];
-      let t = `${nombreMisterio(p.misterio, p.grupo)}: ${mis.titulo}. Fruto del misterio: ${mis.fruto}.`;
-      if (!config.meditaciones) return [t];
-      t += ` Lectura bíblica: ${citaHablada(mis.cita.ref)}. ${mis.cita.texto || mis.sintesis} Meditación.`;
+      // El anuncio va en su propio segmento para que coincida con la grabación
+      const anuncio = `${nombreMisterio(p.misterio, p.grupo)}: ${mis.titulo}. Fruto del misterio: ${mis.fruto}.`;
+      if (!config.meditaciones) return [anuncio];
+      const lectura = `Lectura bíblica: ${citaHablada(mis.cita.ref)}. ${mis.cita.texto || mis.sintesis} Meditación.`;
       // Un silencio breve entre párrafo y párrafo, para contemplar
-      return meditacionDe(mis).reduce((seg, parrafo, i) => seg.concat(i ? [1500, parrafo] : [`${t} ${parrafo}`]), []);
+      return [anuncio, lectura].concat(meditacionDe(mis).reduce((seg, parrafo, i) => seg.concat(i ? [1500, parrafo] : [parrafo]), []));
     }
-    if (p.tipo === "letanias") {
-      const seg = [];
-      LETANIAS.forEach((g) => {
-        const lineas = g.respuesta ? g.lineas.map((l) => [l, g.respuesta]) : g.lineas;
-        lineas.forEach(([v, r]) => seg.push(`${v}, ${r}.`));
-      });
-      return seg;
-    }
+    if (p.tipo === "letanias") return trozosLetanias();
     if (p.tipo === "fin") return ["Bendito sea Dios. Has terminado el Santo Rosario. A Jesús por María."];
     const seg = p.nota ? [p.nota + "."] : [];
     seg.push(textoPaso(p));
@@ -748,6 +822,17 @@
   const multimedia = {
     audio: null,
     controles: false,
+    enGrabacion: false,
+
+    // Mientras suena una grabación el bucle de silencio se pausa (en iPhone dos audios a la vez
+    // se interrumpen); entre grabaciones vuelve a sonar para no perder el Bluetooth.
+    grabacion(activa) {
+      this.enGrabacion = activa;
+      if (activa) {
+        if (this.audio) this.audio.pause();
+        if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing";
+      } else if (config.audio) this.asegurar();
+    },
 
     activar() {
       if (!this.audio) {
@@ -769,7 +854,7 @@
 
     // Si el sistema pausó el audio (llamada, otra app), se retoma al leer el siguiente paso
     asegurar() {
-      if (this.audio && this.audio.paused) this.activar();
+      if (this.audio && this.audio.paused && !this.enGrabacion) this.activar();
     },
 
     mostrar(titulo, subtitulo) {
@@ -803,7 +888,7 @@
   let vozPausada = null;
   let pasoEnVoz = null; // paso que la voz está leyendo (o leyó por última vez)
 
-  function leerPasoEnVoz(desde) {
+  function leerPasoEnVoz(desde, segundo) {
     if (!config.audio || $("#rezo").hidden) return;
     const pasoLeido = actual;
     const p = pasos[actual];
@@ -817,7 +902,9 @@
       if (config.autoAvance && puedoMover() && actual === pasoLeido && actual < pasos.length - 1) {
         setTimeout(() => { if (config.audio && puedoMover() && actual === pasoLeido) ir(actual + 1); }, 900);
       }
-    }, desde);
+    }, desde, segundo);
+    // Las grabaciones de este paso y del siguiente se descargan ya
+    voz.precargar(textoHablado(pasos[actual]).concat(pasos[actual + 1] ? textoHablado(pasos[actual + 1]) : []));
   }
 
   // Iconos del botón de voz (el texto se oculta en el teléfono)
@@ -829,7 +916,7 @@
 
   function pintarBotonVoz() {
     const b = $("#btnVoz");
-    if (!voz.disponible) { b.hidden = true; return; }
+    if (!voz.disponible && typeof VOZ_NATURAL === "undefined") { b.hidden = true; return; }
     const enPausa = !config.audio && !!vozPausada && vozPausada.paso === (pasos && pasos[actual]);
     const estado = config.audio ? "pausar" : enPausa ? "continuar" : "escuchar";
     const etiqueta = { pausar: "Pausar", continuar: "Continuar", escuchar: "Escuchar" }[estado];
@@ -851,13 +938,15 @@
     voz.mantenerPantalla(config.audio);
     if (config.audio) {
       // Si se pausó en este mismo paso, sigue desde la frase en que se quedó
-      const desde = vozPausada && vozPausada.paso === pasos[actual] ? vozPausada.indice : 0;
+      const mismo = vozPausada && vozPausada.paso === pasos[actual];
+      const desde = mismo ? vozPausada.indice : 0;
+      const segundo = mismo ? vozPausada.segundo : 0;
       vozPausada = null;
       multimedia.activar();
-      leerPasoEnVoz(desde);
+      leerPasoEnVoz(desde, segundo);
     } else {
       const enRezo = !$("#rezo").hidden;
-      vozPausada = enRezo && pasoEnVoz === pasos[actual] ? { paso: pasos[actual], indice: voz.indice } : null;
+      vozPausada = enRezo && pasoEnVoz === pasos[actual] ? { paso: pasos[actual], indice: voz.indice, segundo: voz.segundo() } : null;
       voz.parar();
       multimedia.desactivar();
     }

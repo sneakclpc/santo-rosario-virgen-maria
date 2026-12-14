@@ -1,9 +1,9 @@
 /* Permite rezar sin conexión. Sube la versión al cambiar archivos.
    Estrategia: responde al instante con lo guardado y actualiza en segundo plano;
    así la app abre rápido aunque haya poca señal (en el carro, por ejemplo). */
-const CACHE = "rosario-v11";
+const CACHE = "rosario-v12";
 const ARCHIVOS = [
-  "./", "index.html", "css/styles.css", "js/tema.js", "js/data.js", "js/salas-config.js", "js/salas.js", "js/qr.js", "js/app.js",
+  "./", "index.html", "css/styles.css", "js/tema.js", "js/data.js", "js/voz-natural.js", "js/salas-config.js", "js/salas.js", "js/qr.js", "js/app.js",
   "icon.svg", "manifest.webmanifest",
   "img/virgen-milagrosa.webp", "img/virgen-guadalupe.webp", "img/medalla-milagrosa.svg", "img/medalla-reverso.svg",
   "img/icono-192.png", "img/icono-512.png", "img/apple-touch-icon.png",
@@ -33,6 +33,9 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  // Safari pide el audio por rangos y falla si el service worker le responde con el archivo completo
+  // guardado; las grabaciones las guarda el navegador en su propia caché.
+  if (new URL(req.url).pathname.includes("/audio/voz/")) return;
   const clave = req.mode === "navigate" ? "index.html" : req;
   const deRed = fetch(req).then(async (r) => {
     if (r.ok) {

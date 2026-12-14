@@ -1,0 +1,394 @@
+[
+ {
+  "id": "oracion-senal",
+  "texto": "Por la señal de la Santa Cruz, de nuestros enemigos líbranos, Señor, Dios nuestro.\nEn el nombre del Padre y del Hijo y del Espíritu Santo. Amén.",
+  "hablado": "Por la señal de la Santa Cruz, de nuestros enemigos líbranos, Señor, Dios nuestro.\nEn el nombre del Padre y del Hijo y del Espíritu Santo. Amén.",
+  "letras": 144,
+  "creditos": 0.45
+ },
+ {
+  "id": "oracion-senalfinal",
+  "texto": "En el nombre del Padre y del Hijo y del Espíritu Santo. Amén.",
+  "hablado": "En el nombre del Padre y del Hijo y del Espíritu Santo. Amén.",
+  "letras": 61,
+  "creditos": 0.3
+ },
+ {
+  "id": "oracion-apertura",
+  "texto": "V. Señor, ábreme los labios.\nR. Y mi boca proclamará tu alabanza.\n\nV. Dios mío, ven en mi auxilio.\nR. Señor, date prisa en socorrerme.\n\nGloria al Padre, y al Hijo, y al Espíritu Santo.\nComo era en el principio, ahora y siempre, por los siglos de los siglos. Amén.",
+  "hablado": "Señor, ábreme los labios.\nY mi boca proclamará tu alabanza.\n\nDios mío, ven en mi auxilio.\nSeñor, date prisa en socorrerme.\n\nGloria al Padre, y al Hijo, y al Espíritu Santo.\nComo era en el principio, ahora y siempre, por los siglos de los siglos. Amén.",
+  "letras": 251,
+  "creditos": 0.9
+ },
+ {
+  "id": "oracion-contricion",
+  "texto": "Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser Vos quien sois, bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón haberos ofendido; también me pesa porque podéis castigarme con las penas del infierno. Ayudado de vuestra divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.",
+  "hablado": "Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser Vos quien sois, bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón haberos ofendido; también me pesa porque podéis castigarme con las penas del infierno. Ayudado de vuestra divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.",
+  "letras": 403,
+  "creditos": 1.35
+ },
+ {
+  "id": "oracion-credo",
+  "texto": "Creo en Dios, Padre Todopoderoso, Creador del cielo y de la tierra.\nCreo en Jesucristo, su único Hijo, Nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos.\nCreo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.",
+  "hablado": "Creo en Dios, Padre Todopoderoso, Creador del cielo y de la tierra.\nCreo en Jesucristo, su único Hijo, Nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos.\nCreo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.",
+  "letras": 637,
+  "creditos": 1.95
+ },
+ {
+  "id": "oracion-padrenuestro",
+  "texto": "Padre nuestro que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo.\nDanos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.",
+  "hablado": "Padre nuestro que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo.\nDanos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.",
+  "letras": 318,
+  "creditos": 1.05
+ },
+ {
+  "id": "oracion-avemaria",
+  "texto": "Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+  "hablado": "Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+  "letras": 252,
+  "creditos": 0.9
+ },
+ {
+  "id": "oracion-gloria",
+  "texto": "Gloria al Padre, y al Hijo, y al Espíritu Santo.\nComo era en el principio, ahora y siempre, por los siglos de los siglos. Amén.",
+  "hablado": "Gloria al Padre, y al Hijo, y al Espíritu Santo.\nComo era en el principio, ahora y siempre, por los siglos de los siglos. Amén.",
+  "letras": 127,
+  "creditos": 0.45
+ },
+ {
+  "id": "oracion-fatima",
+  "texto": "Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu infinita misericordia.",
+  "hablado": "Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu infinita misericordia.",
+  "letras": 171,
+  "creditos": 0.6
+ },
+ {
+  "id": "oracion-jaculatoria",
+  "texto": "María, Madre de gracia y Madre de misericordia, en la vida y en la muerte ampáranos, Madre nuestra. Amén.",
+  "hablado": "María, Madre de gracia y Madre de misericordia, en la vida y en la muerte ampáranos, Madre nuestra. Amén.",
+  "letras": 105,
+  "creditos": 0.45
+ },
+ {
+  "id": "oracion-salve",
+  "texto": "Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro, muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh, clementísima, oh piadosa, oh dulce Virgen María!\n\nV. Ruega por nosotros, Santa Madre de Dios.\nR. Para que seamos dignos de alcanzar las promesas y gracias de Nuestro Señor Jesucristo. Amén.",
+  "hablado": "Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro, muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh, clementísima, oh piadosa, oh dulce Virgen María!\n\nRuega por nosotros, Santa Madre de Dios.\nPara que seamos dignos de alcanzar las promesas y gracias de Nuestro Señor Jesucristo. Amén.",
+  "letras": 554,
+  "creditos": 1.8
+ },
+ {
+  "id": "oracion-bajotuamparo",
+  "texto": "Bajo tu amparo nos acogemos, Santa Madre de Dios; no deseches las súplicas que te dirigimos en nuestras necesidades; antes bien, líbranos siempre de todo peligro, ¡Oh Virgen gloriosa y bendita!",
+  "hablado": "Bajo tu amparo nos acogemos, Santa Madre de Dios; no deseches las súplicas que te dirigimos en nuestras necesidades; antes bien, líbranos siempre de todo peligro, ¡Oh Virgen gloriosa y bendita!",
+  "letras": 193,
+  "creditos": 0.6
+ },
+ {
+  "id": "oracion-sanmiguel",
+  "texto": "San Miguel Arcángel, defiéndenos en la lucha. Sé nuestro amparo contra la perversidad y asechanzas del demonio. Que Dios manifieste sobre él su poder, es nuestra humilde súplica. Y tú, oh Príncipe de la Milicia Celestial, con el poder que Dios te ha conferido, arroja al infierno a Satanás y a los demás espíritus malignos que vagan por el mundo para la perdición de las almas. Amén.",
+  "hablado": "San Miguel Arcángel, defiéndenos en la lucha. Sé nuestro amparo contra la perversidad y asechanzas del demonio. Que Dios manifieste sobre él su poder, es nuestra humilde súplica. Y tú, oh Príncipe de la Milicia Celestial, con el poder que Dios te ha conferido, arroja al infierno a Satanás y a los demás espíritus malignos que vagan por el mundo para la perdición de las almas. Amén.",
+  "letras": 383,
+  "creditos": 1.2
+ },
+ {
+  "id": "oracion-senoramia",
+  "texto": "¡Oh Señora mía! ¡Oh Madre mía! Yo me ofrezco enteramente a ti y, en prueba de mi filial afecto, te consagro en este día mis ojos, mis oídos, mi lengua, mi corazón; en una palabra, todo mi ser. Ya que soy todo tuyo, oh Madre de bondad, guárdame y defiéndeme como pertenencia y posesión tuya. Amén.",
+  "hablado": "¡Oh Señora mía! ¡Oh Madre mía! Yo me ofrezco enteramente a ti y, en prueba de mi filial afecto, te consagro en este día mis ojos, mis oídos, mi lengua, mi corazón; en una palabra, todo mi ser. Ya que soy todo tuyo, oh Madre de bondad, guárdame y defiéndeme como pertenencia y posesión tuya. Amén.",
+  "letras": 296,
+  "creditos": 0.9
+ },
+ {
+  "id": "oracion-acordaos",
+  "texto": "Acordaos, oh piadosísima Virgen María, que jamás se ha oído decir que ninguno de los que han acudido a vuestra protección, implorando vuestra asistencia y reclamando vuestro socorro, haya sido abandonado de vos. Animado con esta confianza, a vos también acudo, oh Madre, Virgen de las vírgenes, y aunque gimiendo bajo el peso de mis pecados, me atrevo a comparecer ante vuestra presencia soberana. No desechéis, oh Madre de Dios, mis humildes súplicas; antes bien, escuchadlas y acogedlas benignamente. Amén.",
+  "hablado": "Acordaos, oh piadosísima Virgen María, que jamás se ha oído decir que ninguno de los que han acudido a vuestra protección, implorando vuestra asistencia y reclamando vuestro socorro, haya sido abandonado de vos. Animado con esta confianza, a vos también acudo, oh Madre, Virgen de las vírgenes, y aunque gimiendo bajo el peso de mis pecados, me atrevo a comparecer ante vuestra presencia soberana. No desechéis, oh Madre de Dios, mis humildes súplicas; antes bien, escuchadlas y acogedlas benignamente. Amén.",
+  "letras": 508,
+  "creditos": 1.65
+ },
+ {
+  "id": "oracion-benditapureza",
+  "texto": "Bendita sea tu pureza y eternamente lo sea, pues todo un Dios se recrea en tan graciosa belleza.\nA ti, celestial Princesa, amada Virgen María, te ofrezco en este día alma, vida y corazón.\nMírame con compasión y no me dejes, Madre mía. Amén.",
+  "hablado": "Bendita sea tu pureza y eternamente lo sea, pues todo un Dios se recrea en tan graciosa belleza.\nA ti, celestial Princesa, amada Virgen María, te ofrezco en este día alma, vida y corazón.\nMírame con compasión y no me dejes, Madre mía. Amén.",
+  "letras": 240,
+  "creditos": 0.75
+ },
+ {
+  "id": "oracion-oracionfinal",
+  "texto": "Oh Dios, cuyo Hijo unigénito, con su vida, muerte y resurrección, nos ha merecido el premio de la salvación eterna, concédenos, te rogamos, que, meditando estos misterios del Santísimo Rosario de la Bienaventurada Virgen María, imitemos lo que contienen y alcancemos lo que prometen. Por el mismo Cristo nuestro Señor. Amén.",
+  "hablado": "Oh Dios, cuyo Hijo unigénito, con su vida, muerte y resurrección, nos ha merecido el premio de la salvación eterna, concédenos, te rogamos, que, meditando estos misterios del Santísimo Rosario de la Bienaventurada Virgen María, imitemos lo que contienen y alcancemos lo que prometen. Por el mismo Cristo nuestro Señor. Amén.",
+  "letras": 324,
+  "creditos": 1.05
+ },
+ {
+  "id": "oracion-oracionletanias",
+  "texto": "V. Ruega por nosotros, Santa Madre de Dios.\nR. Para que seamos dignos de alcanzar las promesas y gracias de Nuestro Señor Jesucristo.\n\nTe rogamos nos concedas, Señor Dios nuestro, gozar de continua salud de alma y cuerpo, y por la gloriosa intercesión de la bienaventurada siempre Virgen María, vernos libres de las tristezas de la vida presente y disfrutar de las alegrías eternas. Por Cristo nuestro Señor. Amén.",
+  "hablado": "Ruega por nosotros, Santa Madre de Dios.\nPara que seamos dignos de alcanzar las promesas y gracias de Nuestro Señor Jesucristo.\n\nTe rogamos nos concedas, Señor Dios nuestro, gozar de continua salud de alma y cuerpo, y por la gloriosa intercesión de la bienaventurada siempre Virgen María, vernos libres de las tristezas de la vida presente y disfrutar de las alegrías eternas. Por Cristo nuestro Señor. Amén.",
+  "letras": 408,
+  "creditos": 1.35
+ },
+ {
+  "id": "avemaria-saludo-1",
+  "texto": "Dios te salve, María, Hija de Dios Padre, llena eres de gracia; el Señor es contigo. Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+  "hablado": "Dios te salve, María, Hija de Dios Padre, llena eres de gracia; el Señor es contigo. Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+  "letras": 272,
+  "creditos": 0.9
+ },
+ {
+  "id": "nota-fe",
+  "texto": "Por la virtud de la fe.",
+  "hablado": "Por la virtud de la fe.",
+  "letras": 23,
+  "creditos": 0.15
+ },
+ {
+  "id": "avemaria-saludo-2",
+  "texto": "Dios te salve, María, Madre de Dios Hijo, llena eres de gracia; el Señor es contigo. Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+  "hablado": "Dios te salve, María, Madre de Dios Hijo, llena eres de gracia; el Señor es contigo. Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+  "letras": 272,
+  "creditos": 0.9
+ },
+ {
+  "id": "nota-esperanza",
+  "texto": "Por la virtud de la esperanza.",
+  "hablado": "Por la virtud de la esperanza.",
+  "letras": 30,
+  "creditos": 0.15
+ },
+ {
+  "id": "avemaria-saludo-3",
+  "texto": "Dios te salve, María, Esposa de Dios Espíritu Santo, llena eres de gracia; el Señor es contigo. Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+  "hablado": "Dios te salve, María, Esposa de Dios Espíritu Santo, llena eres de gracia; el Señor es contigo. Bendita Tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+  "letras": 283,
+  "creditos": 0.9
+ },
+ {
+  "id": "nota-caridad",
+  "texto": "Por la virtud de la caridad.",
+  "hablado": "Por la virtud de la caridad.",
+  "letras": 28,
+  "creditos": 0.15
+ },
+ {
+  "id": "nota-papa",
+  "texto": "Por las intenciones del Santo Padre.",
+  "hablado": "Por las intenciones del Santo Padre.",
+  "letras": 36,
+  "creditos": 0.15
+ },
+ {
+  "id": "inicio-gozosos",
+  "texto": "Misterios Gozosos. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "hablado": "Misterios Gozosos. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "letras": 81,
+  "creditos": 0.3
+ },
+ {
+  "id": "inicio-luminosos",
+  "texto": "Misterios Luminosos. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "hablado": "Misterios Luminosos. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "letras": 83,
+  "creditos": 0.3
+ },
+ {
+  "id": "inicio-dolorosos",
+  "texto": "Misterios Dolorosos. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "hablado": "Misterios Dolorosos. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "letras": 83,
+  "creditos": 0.3
+ },
+ {
+  "id": "inicio-gloriosos",
+  "texto": "Misterios Gloriosos. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "hablado": "Misterios Gloriosos. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "letras": 83,
+  "creditos": 0.3
+ },
+ {
+  "id": "inicio-completo",
+  "texto": "Rosario completo. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "hablado": "Rosario completo. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.",
+  "letras": 80,
+  "creditos": 0.3
+ },
+ {
+  "id": "inicio-silencio",
+  "texto": "De la mano de María, Madre de Dios y Madre nuestra, guardemos unos segundos de silencio para disponer el corazón y ofrecer este Santo Rosario por nuestras intenciones.",
+  "hablado": "De la mano de María, Madre de Dios y Madre nuestra, guardemos unos segundos de silencio para disponer el corazón y ofrecer este Santo Rosario por nuestras intenciones.",
+  "letras": 167,
+  "creditos": 0.6
+ },
+ {
+  "id": "fin",
+  "texto": "Bendito sea Dios. Has terminado el Santo Rosario. A Jesús por María.",
+  "hablado": "Bendito sea Dios. Has terminado el Santo Rosario. A Jesús por María.",
+  "letras": 68,
+  "creditos": 0.3
+ },
+ {
+  "id": "anuncio-gozosos-1",
+  "texto": "Primer Misterio Gozoso: La Encarnación del Hijo de Dios. Fruto del misterio: La humildad.",
+  "hablado": "Primer Misterio Gozoso: La Encarnación del Hijo de Dios. Fruto del misterio: La humildad.",
+  "letras": 89,
+  "creditos": 0.3
+ },
+ {
+  "id": "anuncio-gozosos-2",
+  "texto": "Segundo Misterio Gozoso: La Visitación de Nuestra Señora a su prima Santa Isabel. Fruto del misterio: La caridad con el prójimo.",
+  "hablado": "Segundo Misterio Gozoso: La Visitación de Nuestra Señora a su prima Santa Isabel. Fruto del misterio: La caridad con el prójimo.",
+  "letras": 128,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-gozosos-3",
+  "texto": "Tercer Misterio Gozoso: El Nacimiento del Hijo de Dios. Fruto del misterio: El desprendimiento y la pobreza de espíritu.",
+  "hablado": "Tercer Misterio Gozoso: El Nacimiento del Hijo de Dios. Fruto del misterio: El desprendimiento y la pobreza de espíritu.",
+  "letras": 120,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-gozosos-4",
+  "texto": "Cuarto Misterio Gozoso: La Presentación de Jesús en el templo. Fruto del misterio: La obediencia y la pureza.",
+  "hablado": "Cuarto Misterio Gozoso: La Presentación de Jesús en el templo. Fruto del misterio: La obediencia y la pureza.",
+  "letras": 109,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-gozosos-5",
+  "texto": "Quinto Misterio Gozoso: El Niño Jesús perdido y hallado en el templo. Fruto del misterio: La búsqueda constante de Dios.",
+  "hablado": "Quinto Misterio Gozoso: El Niño Jesús perdido y hallado en el templo. Fruto del misterio: La búsqueda constante de Dios.",
+  "letras": 120,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-luminosos-1",
+  "texto": "Primer Misterio Luminoso: El Bautismo de Jesús en el Jordán. Fruto del misterio: La fidelidad a las promesas del Bautismo.",
+  "hablado": "Primer Misterio Luminoso: El Bautismo de Jesús en el Jordán. Fruto del misterio: La fidelidad a las promesas del Bautismo.",
+  "letras": 122,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-luminosos-2",
+  "texto": "Segundo Misterio Luminoso: La autorrevelación de Jesús en las bodas de Caná. Fruto del misterio: La confianza en la intercesión de María.",
+  "hablado": "Segundo Misterio Luminoso: La autorrevelación de Jesús en las bodas de Caná. Fruto del misterio: La confianza en la intercesión de María.",
+  "letras": 137,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-luminosos-3",
+  "texto": "Tercer Misterio Luminoso: El anuncio del Reino de Dios invitando a la conversión. Fruto del misterio: La conversión del corazón.",
+  "hablado": "Tercer Misterio Luminoso: El anuncio del Reino de Dios invitando a la conversión. Fruto del misterio: La conversión del corazón.",
+  "letras": 128,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-luminosos-4",
+  "texto": "Cuarto Misterio Luminoso: La Transfiguración. Fruto del misterio: El deseo de santidad.",
+  "hablado": "Cuarto Misterio Luminoso: La Transfiguración. Fruto del misterio: El deseo de santidad.",
+  "letras": 87,
+  "creditos": 0.3
+ },
+ {
+  "id": "anuncio-luminosos-5",
+  "texto": "Quinto Misterio Luminoso: La Institución de la Eucaristía. Fruto del misterio: El amor a Jesús Sacramentado.",
+  "hablado": "Quinto Misterio Luminoso: La Institución de la Eucaristía. Fruto del misterio: El amor a Jesús Sacramentado.",
+  "letras": 108,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-dolorosos-1",
+  "texto": "Primer Misterio Doloroso: La Oración de Jesús en el Huerto. Fruto del misterio: La conformidad con la voluntad de Dios.",
+  "hablado": "Primer Misterio Doloroso: La Oración de Jesús en el Huerto. Fruto del misterio: La conformidad con la voluntad de Dios.",
+  "letras": 119,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-dolorosos-2",
+  "texto": "Segundo Misterio Doloroso: La Flagelación del Señor. Fruto del misterio: La mortificación y la pureza.",
+  "hablado": "Segundo Misterio Doloroso: La Flagelación del Señor. Fruto del misterio: La mortificación y la pureza.",
+  "letras": 102,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-dolorosos-3",
+  "texto": "Tercer Misterio Doloroso: La Coronación de espinas. Fruto del misterio: La humildad y el desprecio del mundo.",
+  "hablado": "Tercer Misterio Doloroso: La Coronación de espinas. Fruto del misterio: La humildad y el desprecio del mundo.",
+  "letras": 109,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-dolorosos-4",
+  "texto": "Cuarto Misterio Doloroso: Jesús con la Cruz a cuestas camino del Calvario. Fruto del misterio: La paciencia en las pruebas.",
+  "hablado": "Cuarto Misterio Doloroso: Jesús con la Cruz a cuestas camino del Calvario. Fruto del misterio: La paciencia en las pruebas.",
+  "letras": 123,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-dolorosos-5",
+  "texto": "Quinto Misterio Doloroso: La Crucifixión y Muerte de Nuestro Señor. Fruto del misterio: El amor a Dios y la salvación de las almas.",
+  "hablado": "Quinto Misterio Doloroso: La Crucifixión y Muerte de Nuestro Señor. Fruto del misterio: El amor a Dios y la salvación de las almas.",
+  "letras": 131,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-gloriosos-1",
+  "texto": "Primer Misterio Glorioso: La Resurrección del Hijo de Dios. Fruto del misterio: La fe.",
+  "hablado": "Primer Misterio Glorioso: La Resurrección del Hijo de Dios. Fruto del misterio: La fe.",
+  "letras": 86,
+  "creditos": 0.3
+ },
+ {
+  "id": "anuncio-gloriosos-2",
+  "texto": "Segundo Misterio Glorioso: La Ascensión del Señor a los Cielos. Fruto del misterio: La esperanza y el deseo del cielo.",
+  "hablado": "Segundo Misterio Glorioso: La Ascensión del Señor a los Cielos. Fruto del misterio: La esperanza y el deseo del cielo.",
+  "letras": 118,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-gloriosos-3",
+  "texto": "Tercer Misterio Glorioso: La Venida del Espíritu Santo sobre los Apóstoles. Fruto del misterio: La docilidad al Espíritu Santo.",
+  "hablado": "Tercer Misterio Glorioso: La Venida del Espíritu Santo sobre los Apóstoles. Fruto del misterio: La docilidad al Espíritu Santo.",
+  "letras": 127,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-gloriosos-4",
+  "texto": "Cuarto Misterio Glorioso: La Asunción de Nuestra Señora a los Cielos. Fruto del misterio: La gracia de una buena muerte.",
+  "hablado": "Cuarto Misterio Glorioso: La Asunción de Nuestra Señora a los Cielos. Fruto del misterio: La gracia de una buena muerte.",
+  "letras": 120,
+  "creditos": 0.45
+ },
+ {
+  "id": "anuncio-gloriosos-5",
+  "texto": "Quinto Misterio Glorioso: La Coronación de la Santísima Virgen como Reina de Cielos y Tierra. Fruto del misterio: La perseverancia y la devoción a María.",
+  "hablado": "Quinto Misterio Glorioso: La Coronación de la Santísima Virgen como Reina de Cielos y Tierra. Fruto del misterio: La perseverancia y la devoción a María.",
+  "letras": 153,
+  "creditos": 0.6
+ },
+ {
+  "id": "letanias-1",
+  "texto": "Señor, ten piedad, Señor, ten piedad. Cristo, ten piedad, Cristo, ten piedad. Señor, ten piedad, Señor, ten piedad. Cristo, óyenos, Cristo, óyenos. Cristo, escúchanos, Cristo, escúchanos. Dios, Padre celestial, ten piedad de nosotros. Dios, Hijo, Redentor del mundo, ten piedad de nosotros. Dios, Espíritu Santo, ten piedad de nosotros. Santísima Trinidad, un solo Dios, ten piedad de nosotros. Santa María, ruega por nosotros. Santa Madre de Dios, ruega por nosotros. Santa Virgen de las Vírgenes, ruega por nosotros. Madre de Cristo, ruega por nosotros. Madre de la Iglesia, ruega por nosotros. Madre de la misericordia, ruega por nosotros. Madre de la divina gracia, ruega por nosotros. Madre de la esperanza, ruega por nosotros. Madre purísima, ruega por nosotros.",
+  "hablado": "Señor, ten piedad, Señor, ten piedad. Cristo, ten piedad, Cristo, ten piedad. Señor, ten piedad, Señor, ten piedad. Cristo, óyenos, Cristo, óyenos. Cristo, escúchanos, Cristo, escúchanos. Dios, Padre celestial, ten piedad de nosotros. Dios, Hijo, Redentor del mundo, ten piedad de nosotros. Dios, Espíritu Santo, ten piedad de nosotros. Santísima Trinidad, un solo Dios, ten piedad de nosotros. Santa María, ruega por nosotros. Santa Madre de Dios, ruega por nosotros. Santa Virgen de las Vírgenes, ruega por nosotros. Madre de Cristo, ruega por nosotros. Madre de la Iglesia, ruega por nosotros. Madre de la misericordia, ruega por nosotros. Madre de la divina gracia, ruega por nosotros. Madre de la esperanza, ruega por nosotros. Madre purísima, ruega por nosotros.",
+  "letras": 768,
+  "creditos": 2.4
+ },
+ {
+  "id": "letanias-2",
+  "texto": "Madre castísima, ruega por nosotros. Madre siempre virgen, ruega por nosotros. Madre inmaculada, ruega por nosotros. Madre amable, ruega por nosotros. Madre admirable, ruega por nosotros. Madre del buen consejo, ruega por nosotros. Madre del Creador, ruega por nosotros. Madre del Salvador, ruega por nosotros. Virgen prudentísima, ruega por nosotros. Virgen digna de veneración, ruega por nosotros. Virgen digna de alabanza, ruega por nosotros. Virgen poderosa, ruega por nosotros. Virgen clemente, ruega por nosotros. Virgen fiel, ruega por nosotros. Espejo de justicia, ruega por nosotros. Trono de la sabiduría, ruega por nosotros. Causa de nuestra alegría, ruega por nosotros. Vaso espiritual, ruega por nosotros. Vaso digno de honor, ruega por nosotros.",
+  "hablado": "Madre castísima, ruega por nosotros. Madre siempre virgen, ruega por nosotros. Madre inmaculada, ruega por nosotros. Madre amable, ruega por nosotros. Madre admirable, ruega por nosotros. Madre del buen consejo, ruega por nosotros. Madre del Creador, ruega por nosotros. Madre del Salvador, ruega por nosotros. Virgen prudentísima, ruega por nosotros. Virgen digna de veneración, ruega por nosotros. Virgen digna de alabanza, ruega por nosotros. Virgen poderosa, ruega por nosotros. Virgen clemente, ruega por nosotros. Virgen fiel, ruega por nosotros. Espejo de justicia, ruega por nosotros. Trono de la sabiduría, ruega por nosotros. Causa de nuestra alegría, ruega por nosotros. Vaso espiritual, ruega por nosotros. Vaso digno de honor, ruega por nosotros.",
+  "letras": 759,
+  "creditos": 2.4
+ },
+ {
+  "id": "letanias-3",
+  "texto": "Vaso de insigne devoción, ruega por nosotros. Rosa mística, ruega por nosotros. Torre de David, ruega por nosotros. Torre de marfil, ruega por nosotros. Casa de oro, ruega por nosotros. Arca de la Alianza, ruega por nosotros. Puerta del cielo, ruega por nosotros. Estrella de la mañana, ruega por nosotros. Salud de los enfermos, ruega por nosotros. Refugio de los pecadores, ruega por nosotros. Consuelo de los migrantes, ruega por nosotros. Consoladora de los afligidos, ruega por nosotros. Auxilio de los cristianos, ruega por nosotros. Reina de los Ángeles, ruega por nosotros. Reina de los Patriarcas, ruega por nosotros. Reina de los Profetas, ruega por nosotros. Reina de los Apóstoles, ruega por nosotros. Reina de los Mártires, ruega por nosotros.",
+  "hablado": "Vaso de insigne devoción, ruega por nosotros. Rosa mística, ruega por nosotros. Torre de David, ruega por nosotros. Torre de marfil, ruega por nosotros. Casa de oro, ruega por nosotros. Arca de la Alianza, ruega por nosotros. Puerta del cielo, ruega por nosotros. Estrella de la mañana, ruega por nosotros. Salud de los enfermos, ruega por nosotros. Refugio de los pecadores, ruega por nosotros. Consuelo de los migrantes, ruega por nosotros. Consoladora de los afligidos, ruega por nosotros. Auxilio de los cristianos, ruega por nosotros. Reina de los Ángeles, ruega por nosotros. Reina de los Patriarcas, ruega por nosotros. Reina de los Profetas, ruega por nosotros. Reina de los Apóstoles, ruega por nosotros. Reina de los Mártires, ruega por nosotros.",
+  "letras": 756,
+  "creditos": 2.4
+ },
+ {
+  "id": "letanias-4",
+  "texto": "Reina de los Confesores, ruega por nosotros. Reina de las Vírgenes, ruega por nosotros. Reina de todos los Santos, ruega por nosotros. Reina concebida sin pecado original, ruega por nosotros. Reina asunta a los Cielos, ruega por nosotros. Reina del Santísimo Rosario, ruega por nosotros. Reina de la familia, ruega por nosotros. Reina de la paz, ruega por nosotros. Cordero de Dios, que quitas el pecado del mundo, perdónanos, Señor. Cordero de Dios, que quitas el pecado del mundo, escúchanos, Señor. Cordero de Dios, que quitas el pecado del mundo, ten misericordia de nosotros.",
+  "hablado": "Reina de los Confesores, ruega por nosotros. Reina de las Vírgenes, ruega por nosotros. Reina de todos los Santos, ruega por nosotros. Reina concebida sin pecado original, ruega por nosotros. Reina asunta a los Cielos, ruega por nosotros. Reina del Santísimo Rosario, ruega por nosotros. Reina de la familia, ruega por nosotros. Reina de la paz, ruega por nosotros. Cordero de Dios, que quitas el pecado del mundo, perdónanos, Señor. Cordero de Dios, que quitas el pecado del mundo, escúchanos, Señor. Cordero de Dios, que quitas el pecado del mundo, ten misericordia de nosotros.",
+  "letras": 580,
+  "creditos": 1.8
+ }
+]
