@@ -10,14 +10,43 @@
   // Imagen de la Virgen según la fecha: el día de una fiesta mariana se muestra esa
   // advocación; si no, la del mes mariano; y si no, la Milagrosa.
   // Para probar otra fecha: ?fecha=12-08 (mes-día) o ?mes=5 en la dirección.
+  // Todas son obras reales de dominio público (créditos en index.html y README).
   const VIRGENES = {
     milagrosa: { img: "img/virgen-milagrosa.webp", nombre: "Nuestra Señora de la Medalla Milagrosa" },
     guadalupe: { img: "img/virgen-guadalupe.webp", nombre: "Nuestra Señora de Guadalupe" },
+    madreDeDios: { img: "img/virgen-madre-de-dios.webp", nombre: "Santa María, Madre de Dios" },
+    lourdes: { img: "img/virgen-lourdes.webp", nombre: "Nuestra Señora de Lourdes" },
+    anunciacion: { img: "img/virgen-anunciacion.webp", nombre: "La Anunciación del Señor" },
+    visitacion: { img: "img/virgen-visitacion.webp", nombre: "La Visitación de la Virgen María" },
+    carmen: { img: "img/virgen-carmen.webp", nombre: "Nuestra Señora del Carmen" },
+    asuncion: { img: "img/virgen-asuncion.webp", nombre: "La Asunción de la Virgen María" },
+    reina: { img: "img/virgen-reina.webp", nombre: "Santa María Reina" },
+    dolores: { img: "img/virgen-dolores.webp", nombre: "Nuestra Señora de los Dolores" },
+    rosario: { img: "img/virgen-rosario.webp", nombre: "Nuestra Señora del Rosario" },
+    aparecida: { img: "img/virgen-aparecida.webp", nombre: "Nuestra Señora Aparecida" },
+    inmaculada: { img: "img/virgen-inmaculada.webp", nombre: "La Inmaculada Concepción" },
   };
   const CALENDARIO = {
     defecto: { virgen: "milagrosa", nota: "" },
-    meses: { 12: { virgen: "guadalupe", nota: "Diciembre, mes de la Virgen de Guadalupe · 12 de diciembre" } },
-    dias: { "12-12": { virgen: "guadalupe", nota: "Hoy, 12 de diciembre, fiesta de Nuestra Señora de Guadalupe" } },
+    meses: {
+      5: { virgen: "inmaculada", nota: "Mayo, mes de María" },
+      10: { virgen: "rosario", nota: "Octubre, mes del Santo Rosario · 7 de octubre" },
+      12: { virgen: "guadalupe", nota: "Diciembre, mes de la Virgen de Guadalupe · 12 de diciembre" },
+    },
+    dias: {
+      "01-01": { virgen: "madreDeDios", nota: "Hoy, 1 de enero, solemnidad de Santa María, Madre de Dios" },
+      "02-11": { virgen: "lourdes", nota: "Hoy, 11 de febrero, Nuestra Señora de Lourdes" },
+      "03-25": { virgen: "anunciacion", nota: "Hoy, 25 de marzo, solemnidad de la Anunciación del Señor" },
+      "05-31": { virgen: "visitacion", nota: "Hoy, 31 de mayo, fiesta de la Visitación de la Virgen María" },
+      "07-16": { virgen: "carmen", nota: "Hoy, 16 de julio, Nuestra Señora del Carmen" },
+      "08-15": { virgen: "asuncion", nota: "Hoy, 15 de agosto, solemnidad de la Asunción de la Virgen María" },
+      "08-22": { virgen: "reina", nota: "Hoy, 22 de agosto, Santa María Reina" },
+      "09-15": { virgen: "dolores", nota: "Hoy, 15 de septiembre, Nuestra Señora de los Dolores" },
+      "10-07": { virgen: "rosario", nota: "Hoy, 7 de octubre, Nuestra Señora del Rosario" },
+      "10-12": { virgen: "aparecida", nota: "Hoy, 12 de octubre, Nuestra Señora Aparecida" },
+      "12-08": { virgen: "inmaculada", nota: "Hoy, 8 de diciembre, solemnidad de la Inmaculada Concepción" },
+      "12-12": { virgen: "guadalupe", nota: "Hoy, 12 de diciembre, fiesta de Nuestra Señora de Guadalupe" },
+    },
   };
   function virgenDeHoy() {
     const hoy = new Date();

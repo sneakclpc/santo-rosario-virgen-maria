@@ -61,6 +61,24 @@ El texto de la Biblia de Navarra tiene derechos de autor (EUNSA), así que la ap
 - Estampa «La Médaille Miraculeuse» (París, s. XIX), Museo MAS de Amberes, dominio público (CC0), vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Devotieprent_van_de_Mariaverschijning_aan_de_heilige_Catharina_Labour%C3%A9,_asset_j2gUPbEVOUc7W6dRpimjnimd.tif).
 - Imagen original de Nuestra Señora de Guadalupe (tilma, 1531), Basílica de Guadalupe, dominio público, vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1531_Nuestra_Se%C3%B1ora_de_Guadalupe_anagoria.jpg).
 
+Fiestas marianas (todas de dominio público, vía Wikimedia Commons; recortadas en óvalo de 400×600 px):
+
+| Fecha | Advocación | Obra |
+|---|---|---|
+| 1 ene | Santa María, Madre de Dios | [Sassoferrato, «La Virgen y el Niño» (1660-1685)](https://commons.wikimedia.org/wiki/File:The_Virgin_and_Child_Embracing,_1660-85,_Sassoferrato.jpg) |
+| 11 feb | Nuestra Señora de Lourdes | [Estampa «Notre-Dame de Lourdes» (1873), Biblioteca Nacional de Francia](https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Lourdes_-_apparition_de_la_Tr%C3%A8s-Sainte_Vierge_%C3%A0_Bernadette_Soubirous,_petite_berg%C3%A8re_de_Bartr%C3%A8s_pr%C3%A8s_de_Lourdes,_dans_la_grotte_de_Massabielle,_le_11_f%C3%A9vrier_1858_-_estampe_-_btv1b69384988.jpg) |
+| 25 mar | Anunciación del Señor | [El Greco, «La Anunciación» (1597-1600), Museo del Prado](https://commons.wikimedia.org/wiki/File:El_Greco_-_The_Annunciation_(Anunciacion)_Prado_1597-1600.jpg) |
+| Mayo y 8 dic | Mes de María; Inmaculada Concepción | [Murillo, «Inmaculada de los Venerables» (h. 1678), Museo del Prado](https://commons.wikimedia.org/wiki/File:Inmaculada_de_los_Venerables_o_de_Soult.jpg) |
+| 31 may | Visitación | [Mariotto Albertinelli, «La Visitación» (1503)](https://commons.wikimedia.org/wiki/File:Mariotto_Albertinelli_-_Visitation_-_WGA0129.jpg) |
+| 16 jul | Nuestra Señora del Carmen | [Escuela cuzqueña, «Virgen del Carmen» (h. 1650)](https://commons.wikimedia.org/wiki/File:Virgen_del_Carmen_Cuzque%C3%B1a.jpg) |
+| 15 ago | Asunción | [El Greco, «La Asunción de la Virgen» (1577-1579)](https://commons.wikimedia.org/wiki/File:Domenikos_Theotok%C3%B3poulos,_called_El_Greco_-_The_Assumption_of_the_Virgin_-_Google_Art_Project.jpg) |
+| 22 ago | Santa María Reina | [Velázquez, «La Coronación de la Virgen» (1635-1636), Museo del Prado](https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_Coronation_of_the_Virgin_-_Prado.jpg) |
+| 15 sep | Nuestra Señora de los Dolores | [Tiziano, «Mater Dolorosa» (1554), Museo del Prado](https://commons.wikimedia.org/wiki/File:Mater_Dolorosa_by_Titian.jpg) |
+| Octubre y 7 oct | Mes del Rosario; Nuestra Señora del Rosario | [Murillo, «La Virgen del Rosario» (h. 1650-1655), Museo del Prado](https://commons.wikimedia.org/wiki/File:Virgen_del_Rosario_(Murillo).jpg) |
+| 12 oct | Nuestra Señora Aparecida | [Cromolitografía (h. 1919), Weiszflog Irmãos](https://commons.wikimedia.org/wiki/File:Cromolitogr%C3%A1fico_de_Nossa_Senhora_Aparecida,_aproximadamente_de_1919.png) |
+
+Sin obra de dominio público adecuada (se muestra la imagen del mes o la Milagrosa): Fátima (la imagen está protegida hasta 2041), Luján, Caridad del Cobre, Coromoto, La Chinita, Altagracia y Chiquinquirá (la tela original está demasiado desteñida para verse en el óvalo).
+
 ## Licencia
 
 Código bajo licencia MIT; textos propios e ilustraciones bajo CC BY-SA 4.0. Detalles en [LICENSE](LICENSE). Las fuentes de [fonts/](fonts/) usan la SIL Open Font License.
