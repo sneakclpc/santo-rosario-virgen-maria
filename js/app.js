@@ -7,6 +7,34 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   const $ = (sel, root = document) => root.querySelector(sel);
 
+  // Imagen de la Virgen según la fecha: el día de una fiesta mariana se muestra esa
+  // advocación; si no, la del mes mariano; y si no, la Milagrosa.
+  // Para probar otra fecha: ?fecha=12-08 (mes-día) o ?mes=5 en la dirección.
+  const VIRGENES = {
+    milagrosa: { img: "img/virgen-milagrosa.webp", nombre: "Nuestra Señora de la Medalla Milagrosa" },
+    guadalupe: { img: "img/virgen-guadalupe.webp", nombre: "Nuestra Señora de Guadalupe" },
+  };
+  const CALENDARIO = {
+    defecto: { virgen: "milagrosa", nota: "" },
+    meses: { 12: { virgen: "guadalupe", nota: "Diciembre, mes de la Virgen de Guadalupe · 12 de diciembre" } },
+    dias: { "12-12": { virgen: "guadalupe", nota: "Hoy, 12 de diciembre, fiesta de Nuestra Señora de Guadalupe" } },
+  };
+  function virgenDeHoy() {
+    const hoy = new Date();
+    let mes = hoy.getMonth() + 1, dia = hoy.getDate();
+    try {
+      const url = new URLSearchParams(location.search);
+      const fecha = /^(\d{1,2})-(\d{1,2})$/.exec(url.get("fecha") || "");
+      const soloMes = /^\d{1,2}$/.test(url.get("mes") || "") ? Number(url.get("mes")) : 0;
+      if (fecha && fecha[1] >= 1 && fecha[1] <= 12 && fecha[2] >= 1 && fecha[2] <= 31) { mes = Number(fecha[1]); dia = Number(fecha[2]); }
+      else if (soloMes >= 1 && soloMes <= 12) { mes = soloMes; dia = 0; }
+    } catch (e) { /* nada */ }
+    const clave = String(mes).padStart(2, "0") + "-" + String(dia).padStart(2, "0");
+    const entrada = CALENDARIO.dias[clave] || CALENDARIO.meses[mes] || CALENDARIO.defecto;
+    return Object.assign({}, VIRGENES[entrada.virgen], { nota: entrada.nota });
+  }
+  const VIRGEN = virgenDeHoy();
+
   const OPCIONES = [
     { grupo: "Al comenzar", items: [
       { id: "apertura", label: "Señor, ábreme los labios", def: false },
@@ -224,6 +252,8 @@
     grad("haloActual", [["0%", "rgba(240,150,180,0.85)"], ["55%", "rgba(246,184,204,0.4)"], ["100%", "rgba(246,184,204,0)"]], { cx: "50%", cy: "50%", r: "50%" });
     const lin = el("linearGradient", { id: "cruzOro", x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
     [["0%", "#fff6dc"], ["45%", "#e6c97f"], ["100%", "#b8924a"]].forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, lin));
+    const recorte = el("clipPath", { id: "ovaloVirgen" }, defs);
+    el("ellipse", { cx: 200, cy: 190, rx: 94, ry: 141 }, recorte);
     const f = el("filter", { id: "sombra", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
     el("feDropShadow", { dx: "0", dy: "1.2", stdDeviation: "1.2", "flood-color": "#8a7a5a", "flood-opacity": "0.35" }, f);
 
@@ -243,11 +273,15 @@
       return [pts[i - 1][0] + a * (pts[i][0] - pts[i - 1][0]), pts[i - 1][1] + a * (pts[i][1] - pts[i - 1][1])];
     };
 
-    // Nuestra Señora en el centro del rosario, en la parte ancha del lazo
+    // Nuestra Señora en el centro del rosario, en un óvalo con halo y marco dorado,
+    // en la parte ancha del lazo. La imagen es la de la fecha (ver CALENDARIO).
+    el("ellipse", { cx, cy: 190, rx: 116, ry: 166, fill: "url(#halo)" }, svg);
     el("image", {
-      href: "img/virgen-fatima.svg", x: cx - 86, y: 52, width: 172, height: 258,
+      href: VIRGEN.img, x: cx - 94, y: 49, width: 188, height: 282,
+      preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#ovaloVirgen)",
       class: "virgen", "aria-hidden": "true",
     }, svg);
+    el("ellipse", { cx, cy: 190, rx: 94, ry: 141, class: "marco-virgen" }, svg);
 
     // Cadena del lazo
     el("path", { d: "M" + pts.map(([x, y]) => x.toFixed(1) + " " + y.toFixed(1)).join(" L") + " Z", class: "cadena" }, svg);
@@ -493,8 +527,9 @@
         : "Quien guía avanza por todos: tu pantalla lo sigue sola.";
       html = `
         <h2>${esc(nombreRosario(config.misterios))}</h2>
-        <p class="lead">Ponte en presencia de Dios, Padre, Hijo y Espíritu Santo, y de la mano de María,
-        Madre de Dios y Madre nuestra, ofrece este Santo Rosario.</p>
+        <p class="lead">Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo. De la mano de María,
+        Madre de Dios y Madre nuestra, guardemos unos segundos de silencio para disponer el corazón
+        y ofrecer este Santo Rosario por nuestras intenciones.</p>
         ${intencion ? `<div class="intencion"><span>${enSala() ? "Intención de la sala" : "Mi intención"}</span><p>${esc(intencion)}</p></div>` : ""}
         <p class="ayuda">${ayuda}</p>`;
     } else if (p.tipo === "misterio") {
@@ -507,7 +542,7 @@
       html = `<h2>Letanías de la Santísima Virgen</h2>` + renderLetanias();
     } else if (p.tipo === "fin") {
       html = `
-        <img class="fin-virgen" src="img/virgen-fatima.svg" alt="Nuestra Señora de Fátima" width="120" height="180">
+        <img class="fin-virgen" src="${VIRGEN.img}" alt="${esc(VIRGEN.nombre)}" width="120" height="180">
         <h2>Bendito sea Dios</h2>
         <p class="lead">Has terminado el Santo Rosario. Que la Virgen María, Madre de Dios,
         presente tus intenciones a su Hijo Jesucristo, y que la gracia de la Santísima Trinidad
@@ -678,10 +713,10 @@
 
   function textoHablado(p) {
     if (p.tipo === "intro") {
-      const intencion = config.intencion.trim();
-      return [`${nombreRosario(config.misterios)}. Ponte en presencia de Dios, Padre, Hijo y Espíritu Santo, ` +
-        `y de la mano de María, Madre de Dios y Madre nuestra, ofrece este Santo Rosario.` +
-        (intencion ? ` ${enSala() ? "Intención de la sala" : "Mi intención"}: ${intencion}.` : "")];
+      // La intención escrita no se lee: se ve en pantalla y se guarda un silencio final
+      return [`${nombreRosario(config.misterios)}. Pongámonos en presencia de Dios, Padre, Hijo y Espíritu Santo.`,
+        "De la mano de María, Madre de Dios y Madre nuestra, guardemos unos segundos de silencio para disponer el corazón y ofrecer este Santo Rosario por nuestras intenciones.",
+        8000];
     }
     if (p.tipo === "misterio") {
       const mis = MISTERIOS[p.grupo].lista[p.misterio];
@@ -1626,7 +1661,16 @@
   /* =========================================================
      Arranque
      ========================================================= */
+  // Imagen y advocación de la Virgen en la portada (sin src en el HTML para no bajar dos imágenes)
+  function pintarVirgenInicio() {
+    const img = $("#heroVirgen"), nombre = $("#heroAdvocacion"), mes = $("#heroMes");
+    if (img) { img.src = VIRGEN.img; img.alt = VIRGEN.nombre; }
+    if (nombre) nombre.textContent = VIRGEN.nombre;
+    if (mes) { mes.textContent = VIRGEN.nota; mes.hidden = !VIRGEN.nota; }
+  }
+
   function iniciar() {
+    pintarVirgenInicio();
     // Primero los eventos: si algo falla después, los botones siguen funcionando
     $("#formInicio").addEventListener("submit", (e) => { e.preventDefault(); comenzar(null); });
     $("#btnRapido").addEventListener("click", () => {

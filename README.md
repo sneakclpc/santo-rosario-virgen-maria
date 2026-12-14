@@ -10,6 +10,7 @@ Sitio estático (HTML, CSS y JavaScript, sin dependencias) publicado con GitHub 
 - **Oraciones opcionales:** Señor ábreme los labios, Acto de contrición, Credo, Oración de Fátima, jaculatoria, intenciones del Papa, Salve, Letanías Lauretanas, Bajo tu amparo, Consagración «Oh Señora mía», Acordaos, Bendita sea tu pureza, San Miguel y la oración final.
 - **Lectura en voz alta** con la voz del dispositivo, avance automático y pantalla siempre encendida.
 - **Rezar en grupo:** quien crea la sala comparte un código QR; los demás esperan hasta que empiece y luego todos ven la misma oración y la misma cuenta. El anfitrión puede pasar la guía a otra persona.
+- **Imagen de la Virgen según la fecha:** en las fiestas marianas la advocación del día, en los meses marianos la del mes y, el resto del año, la Milagrosa, con una nota de la fecha. Son obras reales de dominio público (no dibujos inventados); para añadir otra, agrega su entrada en `VIRGENES` y `CALENDARIO` (js/app.js) y la imagen en img/. Para probar: `?fecha=12-08` o `?mes=5`.
 - **Tamaño de letra** ajustable, **modo noche**, botón **Compartir**, uso con teclado (← →) y funcionamiento **sin conexión**.
 
 ## Probar en tu computadora
@@ -50,6 +51,11 @@ Mientras `CONFIG_SALAS` sea `null`, la app funciona igual pero sin el apartado �
 - Las síntesis, meditaciones y frutos de los misterios son textos propios, de tradición piadosa.
 
 El texto de la Biblia de Navarra tiene derechos de autor (EUNSA), así que la app muestra la referencia, una síntesis propia y el enlace. Si obtienes permiso de la editorial, pega el texto literal en el campo `texto` de cada `cita` en [js/data.js](js/data.js) y la app lo mostrará en lugar de la síntesis.
+
+## Imágenes
+
+- Estampa «La Médaille Miraculeuse» (París, s. XIX), Museo MAS de Amberes, dominio público (CC0), vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Devotieprent_van_de_Mariaverschijning_aan_de_heilige_Catharina_Labour%C3%A9,_asset_j2gUPbEVOUc7W6dRpimjnimd.tif).
+- Imagen original de Nuestra Señora de Guadalupe (tilma, 1531), Basílica de Guadalupe, dominio público, vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1531_Nuestra_Se%C3%B1ora_de_Guadalupe_anagoria.jpg).
 
 ## Licencia
 

@@ -152,9 +152,13 @@ a { color: var(--celeste-fuerte); }
 #inicio { max-width: 920px; margin: 0 auto; padding: 0 16px 40px; }
 
 .hero { text-align: center; padding: 24px 0 22px; }
-.hero-virgen { width: clamp(110px, 26vw, 200px); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 8px 18px rgba(201, 166, 90, 0.18)); }
+.hero-virgen { width: clamp(110px, 26vw, 200px); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 8px 18px rgba(201, 166, 90, 0.18));
+  aspect-ratio: 2 / 3; object-fit: cover; border-radius: 50%; border: 2px solid var(--oro);
+  box-shadow: 0 0 0 6px rgba(255, 236, 170, 0.35), 0 8px 22px rgba(201, 166, 90, 0.25); }
 .hero-pre { font-family: var(--titulo); font-style: italic; color: var(--oro); letter-spacing: 0.06em; margin: 8px 0 0; font-size: 1.05rem; }
 .hero-pre span { display: block; }
+.hero-pre span[hidden] { display: none; }
+.hero-mes { font-size: 0.8em; letter-spacing: 0.04em; opacity: 0.85; margin-top: 2px; }
 .hero h1 { font-size: clamp(2.4rem, 8vw, 4rem); font-weight: 600; letter-spacing: 0.02em; line-height: 1.1; }
 .hero-sub { color: var(--tinta-suave); margin: 4px 0 0; font-style: italic; }
 .hoy {
@@ -314,7 +318,7 @@ textarea:focus { outline: none; border-color: var(--celeste-fuerte); box-shadow:
 .intencion span { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rosa-tinta); }
 .intencion p { margin: 4px 0 0; font-style: italic; }
 
-.fin-virgen { display: block; width: 110px; height: auto; margin: 0 auto 8px; }
+.fin-virgen { display: block; width: 110px; height: auto; margin: 0 auto 8px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 50%; border: 2px solid var(--oro); }
 .jaculatoria-fin { font-family: var(--titulo); font-size: 1.4rem; font-style: italic; color: var(--oro); text-align: center; margin: 22px 0; }
 .acciones-fin { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 
@@ -398,6 +402,7 @@ body[data-misterio="dolorosos"] .misterio-card { background: linear-gradient(180
 .rayo { stroke: #e7cf8c; stroke-width: 1.1; stroke-linecap: round; opacity: 0.55; }
 .crucifijo.actual .rayo { opacity: 1; }
 .virgen { pointer-events: none; opacity: 0.95; }
+.marco-virgen { fill: none; stroke: #c9a75c; stroke-width: 2; opacity: 0.85; pointer-events: none; }
 
 @keyframes latido {
   0%, 100% { transform: scale(0.9); opacity: 0.75; }
