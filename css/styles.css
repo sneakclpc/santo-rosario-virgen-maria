@@ -318,7 +318,7 @@ textarea:focus { outline: none; border-color: var(--celeste-fuerte); box-shadow:
 .intencion span { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rosa-tinta); }
 .intencion p { margin: 4px 0 0; font-style: italic; }
 
-.fin-virgen { display: block; width: 110px; height: auto; margin: 0 auto 8px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 50%; border: 2px solid var(--oro); }
+.fin-virgen, .misterio-img { display: block; width: 110px; height: auto; margin: 0 auto 8px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 50%; border: 2px solid var(--oro); }
 .jaculatoria-fin { font-family: var(--titulo); font-size: 1.4rem; font-style: italic; color: var(--oro); text-align: center; margin: 22px 0; }
 .acciones-fin { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 

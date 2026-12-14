@@ -79,6 +79,27 @@ Fiestas marianas (todas de dominio público, vía Wikimedia Commons; recortadas 
 
 Sin obra de dominio público adecuada (se muestra la imagen del mes o la Milagrosa): Fátima (la imagen está protegida hasta 2041), Luján, Caridad del Cobre, Coromoto, La Chinita, Altagracia y Chiquinquirá (la tela original está demasiado desteñida para verse en el óvalo).
 
+Misterios del Rosario (dominio público, vía Wikimedia Commons; en [img/misterios/](img/misterios/), mismo óvalo de 400×600 px). Cada una se ve en el centro del rosario durante su decena y en el anuncio del misterio; al empezar y al terminar vuelve la Virgen del día. La Anunciación, la Visitación, la Asunción y la Coronación de María usan las obras de sus fiestas. Se definen en `IMAGENES_MISTERIOS` (js/app.js).
+
+| Misterios | Misterio | Obra |
+|---|---|---|
+| Gozosos | 3.º El Nacimiento | [El Greco, «La adoración de los pastores» (1612-1614), Museo del Prado](https://commons.wikimedia.org/wiki/File:La_adoraci%C3%B3n_de_los_pastores_(El_Greco).jpg) |
+| Gozosos | 4.º La Presentación | [Maestro de la Adoración del Prado, «La Presentación en el templo» (h. 1470-1480), Museo del Prado](https://commons.wikimedia.org/wiki/File:Presentation_in_the_Temple_Prado_Master.jpg) |
+| Gozosos | 5.º El Niño hallado en el templo | [Heinrich Hofmann, «Jesús entre los doctores» (1884)](https://commons.wikimedia.org/wiki/File:ChristInTheTemple.jpg) |
+| Luminosos | 1.º El Bautismo | [Piero della Francesca, «El Bautismo de Cristo» (después de 1451), National Gallery de Londres](https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_-_Battesimo_di_Cristo_(National_Gallery,_London).jpg) |
+| Luminosos | 2.º Las bodas de Caná | [Juan de Flandes, «Las bodas de Caná» (h. 1500), Museo Metropolitano de Nueva York](https://commons.wikimedia.org/wiki/File:The_Marriage_Feast_at_Cana_MET_DT1459.jpg) |
+| Luminosos | 3.º El anuncio del Reino | [Carl Bloch, «El Sermón de la montaña» (1877)](https://commons.wikimedia.org/wiki/File:Carl_Bloch_-_The_Sermon_on_the_Mount.jpg) |
+| Luminosos | 4.º La Transfiguración | [Rafael, «La Transfiguración» (1516-1520), Pinacoteca Vaticana](https://commons.wikimedia.org/wiki/File:Transfiguration_Raphael.jpg) |
+| Luminosos | 5.º La Eucaristía | [Juan de Juanes, «El Salvador con la Eucaristía» (s. XVI)](https://commons.wikimedia.org/wiki/File:Juan_de_Juanes_002.jpg) |
+| Dolorosos | 1.º La oración en el huerto | [Carl Bloch, «Cristo en Getsemaní» (1873)](https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_Gethsemane.jpg) |
+| Dolorosos | 2.º La flagelación | [Caravaggio, «La flagelación de Cristo» (1607)](https://commons.wikimedia.org/wiki/File:Caravaggio_-_La_Flagellazione_di_Cristo.jpg) |
+| Dolorosos | 3.º La coronación de espinas | [Tiziano, «La coronación de espinas» (1542-1543)](https://commons.wikimedia.org/wiki/File:Titian_-_Crowning_with_Thorns_-_WGA22806.jpg) |
+| Dolorosos | 4.º Jesús con la cruz a cuestas | [El Greco, «Cristo con la cruz a cuestas» (1590-1595)](https://commons.wikimedia.org/wiki/File:El_Greco_-_Christ_Carrying_the_Cross_-_Google_Art_Project.jpg) |
+| Dolorosos | 5.º La crucifixión | [Velázquez, «Cristo crucificado» (h. 1632), Museo del Prado](https://commons.wikimedia.org/wiki/File:Cristo_crucificado.jpg) |
+| Gloriosos | 1.º La Resurrección | [Carl Bloch, «La Resurrección» (s. XIX)](https://commons.wikimedia.org/wiki/File:Carl_Heinrich_Bloch_-_The_Resurrection.jpg) |
+| Gloriosos | 2.º La Ascensión | [Andrea Mantegna, «La Ascensión» (h. 1461), Galería Uffizi](https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_012.jpg) |
+| Gloriosos | 3.º Pentecostés | [El Greco, «Pentecostés» (h. 1600), Museo del Prado](https://commons.wikimedia.org/wiki/File:Pentecost%C3%A9s_(El_Greco,_c._1600)_Prado.jpg) |
+
 ## Licencia
 
 Código bajo licencia MIT; textos propios e ilustraciones bajo CC BY-SA 4.0. Detalles en [LICENSE](LICENSE). Las fuentes de [fonts/](fonts/) usan la SIL Open Font License.

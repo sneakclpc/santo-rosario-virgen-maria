@@ -64,6 +64,17 @@
   }
   const VIRGEN = virgenDeHoy();
 
+  // Obra de arte de cada misterio (dominio público; créditos en index.html y README):
+  // se ve en el centro del rosario durante su decena y en el anuncio del misterio.
+  const IMAGENES_MISTERIOS = {
+    gozosos: ["img/virgen-anunciacion.webp", "img/virgen-visitacion.webp", "img/misterios/gozosos-3.webp", "img/misterios/gozosos-4.webp", "img/misterios/gozosos-5.webp"],
+    luminosos: [1, 2, 3, 4, 5].map((n) => `img/misterios/luminosos-${n}.webp`),
+    dolorosos: [1, 2, 3, 4, 5].map((n) => `img/misterios/dolorosos-${n}.webp`),
+    gloriosos: ["img/misterios/gloriosos-1.webp", "img/misterios/gloriosos-2.webp", "img/misterios/gloriosos-3.webp", "img/virgen-asuncion.webp", "img/virgen-reina.webp"],
+  };
+  // Imagen del centro del rosario para un paso: la del misterio que se reza o, al comienzo y al final, la Virgen del día
+  const imagenDelPaso = (p) => (p && p.grupo && typeof p.misterio === "number" ? IMAGENES_MISTERIOS[p.grupo][p.misterio] : VIRGEN.img);
+
   const OPCIONES = [
     { grupo: "Al comenzar", items: [
       { id: "apertura", label: "Señor, ábreme los labios", def: false },
@@ -261,6 +272,8 @@
     return n;
   }
 
+  let imagenCentro = null; // <image> del óvalo central del rosario
+
   function dibujarRosario(svg) {
     svg.textContent = "";
     const W = 400, H = 700;
@@ -303,13 +316,16 @@
     };
 
     // Nuestra Señora en el centro del rosario, en un óvalo con halo y marco dorado,
-    // en la parte ancha del lazo. La imagen es la de la fecha (ver CALENDARIO).
+    // en la parte ancha del lazo. La imagen es la de la fecha (ver CALENDARIO); durante
+    // cada misterio, pintarEstado() pone la obra de ese misterio (IMAGENES_MISTERIOS).
     el("ellipse", { cx, cy: 190, rx: 116, ry: 166, fill: "url(#halo)" }, svg);
-    el("image", {
+    imagenCentro = el("image", {
       href: VIRGEN.img, x: cx - 94, y: 49, width: 188, height: 282,
       preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#ovaloVirgen)",
       class: "virgen", "aria-hidden": "true",
     }, svg);
+    // Sin conexión y sin la obra guardada, vuelve la Virgen del día en lugar de un óvalo vacío
+    imagenCentro.addEventListener("error", () => { if (imagenCentro.getAttribute("href") !== VIRGEN.img) imagenCentro.setAttribute("href", VIRGEN.img); });
     el("ellipse", { cx, cy: 190, rx: 94, ry: 141, class: "marco-virgen" }, svg);
 
     // Cadena del lazo
@@ -444,6 +460,8 @@
       g.setAttribute("tabindex", esActual ? "0" : "-1");
       if (esActual) g.setAttribute("aria-current", "step"); else g.removeAttribute("aria-current");
     }
+    const img = imagenDelPaso(pasos[actual]);
+    if (imagenCentro && imagenCentro.getAttribute("href") !== img) imagenCentro.setAttribute("href", img);
   }
 
   /* =========================================================
@@ -564,6 +582,7 @@
     } else if (p.tipo === "misterio") {
       const mis = MISTERIOS[p.grupo].lista[p.misterio];
       html = `
+        <img class="misterio-img" src="${imagenDelPaso(p)}" alt="${esc(mis.titulo)}" width="200" height="300">
         <p class="anuncio">${nombreMisterio(p.misterio, p.grupo)}</p>
         <h2>${esc(mis.titulo)}</h2>
         ${tarjetaMisterio(p.misterio, p.grupo, true)}`;
@@ -605,6 +624,8 @@
     const etiqueta = etiquetaPaso(p);
     $("#etiqueta").textContent = etiqueta;
     panel.innerHTML = html;
+    const obra = panel.querySelector(".misterio-img");
+    if (obra) obra.addEventListener("error", () => obra.remove()); // sin conexión: el anuncio queda solo con el texto
     panel.classList.remove("entrar");
     void panel.offsetWidth; // reinicia la animación
     panel.classList.add("entrar");
@@ -1137,6 +1158,9 @@
     $("#tituloRezo").textContent = nombreRosario(config.misterios);
     document.body.dataset.misterio = config.misterios === "completo" ? "gozosos" : config.misterios;
     mostrar("rezo");
+    // Pide ya las obras de los misterios de este rosario: así el cambio del centro es inmediato
+    // y el service worker las guarda para poder rezarlos después sin conexión.
+    new Set(pasos.map(imagenDelPaso)).forEach((src) => { new Image().src = src; });
     pintarBotonVoz();
     pintarBanda();
     voz.mantenerPantalla(config.audio);
