@@ -3,6 +3,7 @@
   "short_name": "Santo Rosario",
   "description": "Santo Rosario interactivo con misterios, citas bíblicas, meditaciones, letanías y lectura en voz alta.",
   "lang": "es",
+  "id": "/santo-rosario-virgen-maria/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,7 +1,7 @@
 /* Permite rezar sin conexión. Sube la versión de CACHE al cambiar archivos.
    Estrategia: responde al instante con lo guardado y actualiza en segundo plano;
    así la app abre rápido aunque haya poca señal (en el carro, por ejemplo). */
-const CACHE = "rosario-v15";
+const CACHE = "rosario-v16";
 /* Grabaciones e imágenes que se guardan al usarlas (o con «Guardar para rezar sin conexión»).
    No se borran al publicar una versión nueva. Las grabaciones no se vuelven a pedir:
    si se graba de nuevo un audio con el mismo nombre, sube también este número. */

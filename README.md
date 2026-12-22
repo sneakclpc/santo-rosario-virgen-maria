@@ -26,6 +26,16 @@ python -m http.server 8765
 
 Luego abre http://localhost:8765
 
+## Instalar en el teléfono
+
+Ningún navegador deja que una página se instale sola: la persona siempre lo confirma. La app lo ofrece con una barra en la portada y con el botón «Instalar como app» del pie:
+
+- **Android** (Chrome, Edge, Samsung Internet): el botón abre directamente la ventana de instalación.
+- **iPhone y iPad**: Apple no permite un botón directo, así que se muestran los pasos (Compartir → Agregar a Inicio).
+- **Dentro de Instagram, Facebook…**: se indica cómo abrir la página en el navegador.
+
+La barra no aparece mientras se reza ni en la app ya instalada. Si alguien la cierra, no vuelve a salir en 30 días. No cambies el `id` de `manifest.webmanifest`: identifica a la app ya instalada.
+
 ## Publicar cambios
 
 Cada `git push` a la rama `main` actualiza la página en uno o dos minutos. Cuando cambies archivos, sube también la versión de `CACHE` en [sw.js](sw.js): así los teléfonos ven el aviso «Hay una versión nueva». Si vuelves a grabar un audio con el mismo nombre, sube además el número de `MEDIOS`, porque las grabaciones guardadas no se vuelven a pedir.

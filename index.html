@@ -58,6 +58,19 @@
       </div>
     </header>
 
+    <!-- Invitación a instalar la app en el teléfono (js/app.js, «instalar») -->
+    <section id="instalar" class="instalar" aria-labelledby="instalarTitulo" hidden>
+      <div class="instalar-fila">
+        <img src="img/icono-192.png" alt="" width="48" height="48">
+        <p class="instalar-texto"><strong id="instalarTitulo">Ten el Rosario en tu teléfono</strong> <span>Gratis y también sin internet</span></p>
+        <button class="btn primario" id="btnInstalarYa" type="button">Instalar</button>
+        <button class="instalar-cerrar" id="btnInstalarNo" type="button" aria-label="Ahora no">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="instalarPasos" class="instalar-pasos" tabindex="-1" hidden></div>
+    </section>
+
     <form id="formInicio" class="tarjeta">
       <h2 class="seccion">¿Prefieres otros misterios?</h2>
       <div id="selectorMisterios" class="selector-misterios"></div>
@@ -96,6 +109,7 @@
 
     <footer class="pie">
       <p>Hecho con amor para la mayor gloria de Dios. Libre y gratuito para todos.</p>
+      <button class="btn suave mini" id="btnInstalar" type="button" hidden>Instalar como app</button>
       <button class="btn suave mini" id="btnCompartir" type="button">Compartir esta app</button>
       <details class="fuentes">
         <summary>Fuentes</summary>

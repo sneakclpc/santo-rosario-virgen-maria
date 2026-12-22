@@ -1245,6 +1245,122 @@
   }
 
   /* =========================================================
+     Instalar como app en el teléfono
+     Ningún navegador deja que una página se instale sola: siempre lo confirma la persona.
+     Android ofrece un botón directo; en iPhone hay que hacerlo desde el menú Compartir.
+     ========================================================= */
+  const ICONO_COMPARTIR = '<svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="Compartir"><path d="M12 15V3.5M8 7l4-4 4 4M7 10.5H5.5v10h13v-10H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const instalar = {
+    evento: null, // aviso del navegador (Chrome, Edge, Samsung…): se puede instalar y aún no lo está
+    DESCANSO: 30 * 24 * 60 * 60 * 1000, // tras «Ahora no», no se vuelve a ofrecer en un mes
+
+    get instalada() {
+      return navigator.standalone === true || ["standalone", "fullscreen", "minimal-ui"].some((m) => matchMedia(`(display-mode: ${m})`).matches);
+    },
+    // El iPad se presenta como un Mac, pero con pantalla táctil
+    get iOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); },
+    get android() { return /Android/i.test(navigator.userAgent); },
+    // Navegador dentro de otra app (Instagram, Facebook…): desde ahí no se puede instalar
+    get dentroDeOtraApp() {
+      const ua = navigator.userAgent;
+      return /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|; wv\)/.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua));
+    },
+
+    preparar() {
+      if (this.instalada) return;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault(); // se ofrece con nuestro botón, no con la barra del navegador
+        this.evento = e;
+        $("#btnInstalar").hidden = false;
+        if (this.android) this.ofrecer();
+      });
+      window.addEventListener("appinstalled", () => {
+        this.evento = null;
+        this.cerrar();
+        $("#btnInstalar").hidden = true;
+        avisar("Listo. Busca «Santo Rosario» entre tus aplicaciones.");
+      });
+      $("#btnInstalar").addEventListener("click", () => this.pedir());
+      $("#btnInstalarYa").addEventListener("click", () => this.pedir());
+      $("#btnInstalarNo").addEventListener("click", () => this.descansar());
+      if (this.iOS || this.android) $("#btnInstalar").hidden = false;
+      // En Android se espera el aviso del navegador: si no llega, puede que ya esté instalada
+      if (this.iOS || (this.android && (this.dentroDeOtraApp || /Firefox/.test(navigator.userAgent)))) setTimeout(() => this.ofrecer(), 1200);
+    },
+
+    ofrecer() {
+      if (this.instalada || Date.now() - (Number(store.get("rosario.instalar")) || 0) < this.DESCANSO) return;
+      this.mostrar();
+    },
+
+    mostrar() {
+      $("#instalar").hidden = false;
+      document.body.classList.add("con-instalar");
+    },
+
+    cerrar() {
+      $("#instalar").hidden = true;
+      $("#instalarPasos").hidden = true;
+      $("#btnInstalarYa").hidden = false;
+      document.body.classList.remove("con-instalar");
+    },
+
+    descansar() {
+      store.set("rosario.instalar", Date.now());
+      this.cerrar();
+    },
+
+    async pedir() {
+      if (this.evento) {
+        const e = this.evento;
+        this.evento = null; // el navegador solo deja usarlo una vez
+        try {
+          await e.prompt();
+          if ((await e.userChoice).outcome === "accepted") this.cerrar(); else this.descansar();
+          return;
+        } catch (err) { /* se explica cómo hacerlo a mano */ }
+      } else if (typeof navigator.install === "function" && !this.dentroDeOtraApp) {
+        try { await navigator.install(); this.cerrar(); return; } catch (err) {
+          if (err && err.name === "AbortError") { this.descansar(); return; }
+        }
+      }
+      this.explicar();
+    },
+
+    pasos() {
+      if (this.dentroDeOtraApp) {
+        const nav = this.iOS ? "Safari" : "Chrome";
+        return [`Toca el menú de esta ventana (<b>⋯</b> o <b>⋮</b>) y elige <b>Abrir en ${nav}</b> o <b>Abrir en el navegador</b>.`,
+          "Cuando la página se abra allí, toca otra vez <b>Instalar</b>."];
+      }
+      if (this.iOS && /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)) {
+        return [`Toca <b>Compartir</b> ${ICONO_COMPARTIR}, junto a la dirección o en el menú del navegador.`,
+          "Baja por la lista y toca <b>Agregar a la pantalla principal</b> o <b>Agregar a Inicio</b>.",
+          "Toca <b>Agregar</b>."];
+      }
+      if (this.iOS) {
+        return [`Toca <b>Compartir</b> ${ICONO_COMPARTIR}. Si no lo ves, toca primero <b>⋯</b>, junto a la dirección.`,
+          "Baja por la lista y toca <b>Agregar a Inicio</b> (o <b>Añadir a pantalla de inicio</b>).",
+          "Si aparece <b>Abrir como app web</b>, déjalo activado. Toca <b>Agregar</b>."];
+      }
+      return ["Abre el menú del navegador (<b>⋮</b> o <b>☰</b>).",
+        "Toca <b>Instalar</b> o <b>Agregar a la pantalla de inicio</b>. En Chrome está en <b>Instalar y crear acceso directo</b>.",
+        "Confirma con <b>Instalar</b> o <b>Agregar</b>."];
+    },
+
+    explicar() {
+      const p = $("#instalarPasos");
+      p.innerHTML = `<ol>${this.pasos().map((t) => `<li>${t}</li>`).join("")}</ol>
+        <button class="btn suave mini" type="button" id="btnInstalarListo">Entendido</button>`;
+      $("#btnInstalarListo").addEventListener("click", () => this.descansar());
+      $("#btnInstalarYa").hidden = true;
+      p.hidden = false;
+      this.mostrar();
+      p.focus({ preventScroll: true });
+    },
+  };
+
+  /* =========================================================
      Guardar todo para rezar sin conexión (en el carro, de viaje…)
      Basta con pedir cada archivo: el service worker lo guarda.
      ========================================================= */
@@ -2009,6 +2125,7 @@
       Object.assign(config, PREDETERMINADA);
       renderInicio();
     }
+    instalar.preparar();
     prepararSalas();
     registrarServiceWorker();
   }
