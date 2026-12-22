@@ -62,7 +62,7 @@
     const entrada = CALENDARIO.dias[clave] || CALENDARIO.meses[mes] || CALENDARIO.defecto;
     return Object.assign({}, VIRGENES[entrada.virgen], { nota: entrada.nota });
   }
-  const VIRGEN = virgenDeHoy();
+  let VIRGEN = virgenDeHoy();
 
   // Obra de arte de cada misterio (dominio público; créditos en index.html y README):
   // se ve en el centro del rosario durante su decena y en el anuncio del misterio.
@@ -105,6 +105,7 @@
     { grupo: "Pantalla", id: "grupoPantalla", items: [
       { id: "noche", label: "Modo noche (colores suaves y oscuros)", def: false },
     ]},
+    { grupo: "Sin conexión", id: "grupoSinConexion", items: [] },
   ];
 
   // Oraciones finales opcionales, en el orden en que se rezan
@@ -155,8 +156,8 @@
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* nada */ } },
   };
 
-  const hoy = new Date();
-  const misterioDelDia = MISTERIOS_POR_DIA[hoy.getDay()];
+  let hoy = new Date();
+  let misterioDelDia = MISTERIOS_POR_DIA[hoy.getDay()];
 
   const PREDETERMINADA = Object.assign(
     { misterios: misterioDelDia, intencion: "", voz: "", velocidad: 0.95, letra: 1 },
@@ -194,6 +195,20 @@
 
   let pasos = [];
   let actual = 0;
+
+  // En el teléfono la app puede quedar abierta varios días: al volver a ella se ponen
+  // los misterios y la imagen del día que es. Devuelve true si el día cambió.
+  function ponerAlDia() {
+    const ahora = new Date();
+    if (ahora.toDateString() === hoy.toDateString()) return false;
+    hoy = ahora;
+    misterioDelDia = MISTERIOS_POR_DIA[hoy.getDay()];
+    PREDETERMINADA.misterios = misterioDelDia;
+    config.misterios = misterioDelDia;
+    VIRGEN = virgenDeHoy();
+    pintarVirgenInicio();
+    return true;
+  }
 
   /* =========================================================
      Construcción de la secuencia de oraciones
@@ -514,12 +529,12 @@
     const cuerpo = config.meditaciones
       ? `
         <div class="bloque">
-          <h4><span class="icono" aria-hidden="true">✦</span> Lectura bíblica · <span class="ref">${esc(mis.cita.ref)}</span></h4>
+          <h3><span class="icono" aria-hidden="true">✦</span> Lectura bíblica · <span class="ref">${esc(mis.cita.ref)}</span></h3>
           ${cita}
           <p class="fuente">Leer el pasaje completo en la Biblia de Navarra: ${partesCita(mis.cita.ref).map(enlaceBiblia).join(" · ")}</p>
         </div>
         <div class="bloque">
-          <h4><span class="icono" aria-hidden="true">✦</span> Meditación</h4>
+          <h3><span class="icono" aria-hidden="true">✦</span> Meditación</h3>
           ${meditacionDe(mis).map((t) => `<p class="meditacion">${esc(t)}</p>`).join("")}
         </div>`
       : "";
@@ -566,6 +581,7 @@
     const p = pasos[actual];
     const panel = $("#contenido");
     let html = "";
+    if (p.grupo) document.body.dataset.misterio = p.grupo; // en el Rosario completo cambia en cada vuelta
 
     if (p.tipo === "intro") {
       const intencion = config.intencion.trim();
@@ -679,7 +695,8 @@
     bloqueo: null,
     indice: 0, // índice en la cola del trozo que se está leyendo (para continuar tras una pausa)
     reproductor: null, // UN solo <audio> para todas las grabaciones (en iPhone solo suena sin toque nuevo el que ya sonó tras un toque)
-    fallidos: new Set(), // grabaciones que no se pudieron reproducir: se leen con la voz del teléfono
+    fallidos: new Map(), // grabación -> momento en que falló: durante un minuto se lee con la voz del teléfono
+    vigia: null,
     enGrabacion: false, // el item en curso es una grabación
     precargados: new Map(),
 
@@ -773,7 +790,10 @@
         const fallar = () => {
           if (fallo || mio !== this.turno) return;
           fallo = true;
-          this.fallidos.add(item.archivo);
+          clearInterval(this.vigia);
+          r.pause(); // si terminara de cargar más tarde, no sonaría encima de la otra voz
+          this.fallidos.set(item.archivo, Date.now());
+          this.precargados.delete(item.archivo);
           this.enGrabacion = false;
           multimedia.grabacion(false);
           // Esa frase la lee la voz del teléfono
@@ -783,6 +803,7 @@
         };
         r.onended = () => {
           if (mio !== this.turno) return;
+          clearInterval(this.vigia);
           multimedia.grabacion(false);
           setTimeout(siguienteTrozo, 180);
         };
@@ -790,15 +811,36 @@
         multimedia.grabacion(true);
         const p = r.play();
         if (p && p.catch) p.catch(fallar);
+        this.vigilar(r, mio, fallar);
       };
       siguienteTrozo();
     },
 
-    // Archivo grabado para un texto (búsqueda exacta), o null si no hay o falló
+    // Con mala señal un audio puede quedarse cargando sin dar error: si pasan unos 10 segundos
+    // sin avanzar, esa frase la lee la voz del teléfono. (Si lo pausó una llamada, se espera.)
+    vigilar(r, mio, alAtascarse) {
+      clearInterval(this.vigia);
+      let antes = -1, quieto = 0;
+      this.vigia = setInterval(() => {
+        if (mio !== this.turno) { clearInterval(this.vigia); return; }
+        quieto = !r.paused && r.currentTime === antes ? quieto + 1 : 0;
+        antes = r.currentTime;
+        if (quieto >= 2) alAtascarse();
+      }, 3000);
+    },
+
+    // Tras una llamada u otra app que cortó el audio: sigue la grabación donde quedó
+    reanudar() {
+      if (!this.enGrabacion || !this.reproductor || !this.reproductor.paused) return;
+      const p = this.reproductor.play();
+      if (p && p.catch) p.catch(() => {});
+    },
+
+    // Archivo grabado para un texto (búsqueda exacta), o null si no hay o acaba de fallar
     grabacion(texto) {
       if (typeof VOZ_NATURAL === "undefined") return null;
       const archivo = VOZ_NATURAL[texto];
-      return archivo && !this.fallidos.has(archivo) ? archivo : null;
+      return archivo && Date.now() - (this.fallidos.get(archivo) || 0) > 60000 ? archivo : null;
     },
 
     // Segundo de la grabación en curso (0 si lo que suena es la voz del dispositivo)
@@ -822,6 +864,7 @@
 
     parar() {
       this.turno++;
+      clearInterval(this.vigia);
       if (this.disponible) speechSynthesis.cancel();
       if (this.reproductor) this.reproductor.pause();
       this.enGrabacion = false;
@@ -928,7 +971,7 @@
       const accion = (nombre, fn) => { try { navigator.mediaSession.setActionHandler(nombre, fn); } catch (e) { /* no admitida */ } };
       accion("nexttrack", () => { if (!$("#rezo").hidden) siguiente(); });
       accion("previoustrack", () => { if (!$("#rezo").hidden) anterior(); });
-      accion("play", () => { if (!config.audio) alternarVoz(); });
+      accion("play", () => { if (config.audio) voz.reanudar(); else alternarVoz(); });
       accion("pause", () => { if (config.audio) alternarVoz(); });
       accion("stop", () => { if (config.audio) alternarVoz(); });
     },
@@ -1081,7 +1124,15 @@
     }
     a.hidden = false;
     clearTimeout(temporizadorAviso);
-    if (!accion) temporizadorAviso = setTimeout(() => (a.hidden = true), 2600);
+    // Al irse un aviso breve vuelve el de «versión nueva», si estaba pendiente
+    if (!accion) temporizadorAviso = setTimeout(() => { a.hidden = true; ofrecerVersion(); }, Math.max(2600, texto.length * 60));
+  }
+
+  // La versión nueva se ofrece solo en la pantalla de inicio, para no interrumpir la oración
+  let versionLista = null;
+  function ofrecerVersion() {
+    if (!versionLista || $("#inicio").hidden) return;
+    avisar("Hay una versión nueva de la app.", { texto: "Actualizar", alPulsar: () => versionLista.postMessage("activar") });
   }
 
   async function compartir() {
@@ -1158,6 +1209,8 @@
     $("#tituloRezo").textContent = nombreRosario(config.misterios);
     document.body.dataset.misterio = config.misterios === "completo" ? "gozosos" : config.misterios;
     mostrar("rezo");
+    // Una entrada en el historial: el botón «atrás» del teléfono vuelve al inicio en vez de cerrar la app
+    if (!enSala() && !enHistorial()) try { history.pushState({ rezo: true }, ""); } catch (e) { /* nada */ }
     // Pide ya las obras de los misterios de este rosario: así el cambio del centro es inmediato
     // y el service worker las guarda para poder rezarlos después sin conexión.
     new Set(pasos.map(imagenDelPaso)).forEach((src) => { new Image().src = src; });
@@ -1170,6 +1223,8 @@
     foco.focus({ preventScroll: true });
   }
 
+  const enHistorial = () => !!(history.state && history.state.rezo);
+
   // terminado: el Rosario se acabó y ya no hay nada que continuar
   function volverAInicio(terminado) {
     voz.parar();
@@ -1177,13 +1232,74 @@
     voz.mantenerPantalla(false);
     if (terminado) store.del("rosario.progreso");
     mostrar("inicio");
+    ponerAlDia();
     renderInicio();
+    ofrecerVersion();
+    if (enHistorial()) history.back(); // quita la entrada que puso abrirRezo()
   }
 
   function mostrar(pantalla) {
     document.querySelectorAll(".pantalla").forEach((s) => (s.hidden = s.id !== pantalla));
+    if ($("#aviso .aviso-accion")) $("#aviso").hidden = true;
     window.scrollTo(0, 0);
   }
+
+  /* =========================================================
+     Guardar todo para rezar sin conexión (en el carro, de viaje…)
+     Basta con pedir cada archivo: el service worker lo guarda.
+     ========================================================= */
+  const sinConexion = {
+    guardando: false,
+    puede: "caches" in window && "serviceWorker" in navigator,
+
+    archivos() {
+      const voces = typeof VOZ_NATURAL === "undefined" ? [] : Object.values(VOZ_NATURAL);
+      return [...new Set(voces.concat(Object.values(IMAGENES_MISTERIOS).flat(), Object.values(VIRGENES).map((v) => v.img)))];
+    },
+
+    async faltan() {
+      const lista = await Promise.all(this.archivos().map(async (a) => ((await caches.match(a)) ? null : a)));
+      return lista.filter(Boolean);
+    },
+
+    pintar(texto, boton) {
+      const p = $("#estadoSinConexion"), b = $("#btnSinConexion");
+      if (p) p.textContent = texto;
+      if (b) { b.hidden = !boton; b.textContent = boton || ""; }
+    },
+
+    async revisar() {
+      if (this.guardando) return;
+      try {
+        const completo = !(await this.faltan()).length;
+        if (this.guardando) return;
+        if (completo) this.pintar("Listo: la voz natural y las imágenes están guardadas en este dispositivo.", "");
+        else this.pintar("Guarda en este dispositivo la voz natural y todas las imágenes (unos 8 MB) para rezar sin internet.", "Guardar para rezar sin conexión");
+      } catch (e) { this.pintar("Este navegador no permite guardar archivos.", ""); }
+    },
+
+    async guardar() {
+      if (this.guardando) return;
+      this.guardando = true;
+      let hechos = 0, fallos = 0;
+      try {
+        this.pintar("Preparando…", "");
+        await navigator.serviceWorker.ready;
+        const cola = await this.faltan(), total = cola.length;
+        const trabajar = async () => {
+          for (let a = cola.shift(); a; a = cola.shift()) {
+            try { const r = await fetch(a); if (!r.ok) throw new Error(a); await r.arrayBuffer(); } catch (e) { fallos++; }
+            hechos++;
+            this.pintar(`Guardando… ${hechos} de ${total}`, "");
+          }
+        };
+        await Promise.all([1, 2, 3, 4].map(trabajar));
+      } catch (e) { fallos++; }
+      this.guardando = false;
+      if (fallos) this.pintar("No se pudo guardar todo. Revisa tu conexión e inténtalo de nuevo.", "Guardar lo que falta");
+      else await this.revisar();
+    },
+  };
 
   /* =========================================================
      Pantalla de inicio (opciones)
@@ -1222,6 +1338,14 @@
             <span>${o.label}</span>
           </label>`).join("")}
       </fieldset>`).join("");
+
+    if (sinConexion.puede) {
+      $("#grupoSinConexion").insertAdjacentHTML("beforeend", `
+        <p class="estado-prueba" id="estadoSinConexion" aria-live="polite"></p>
+        <button class="btn suave mini" type="button" id="btnSinConexion" hidden></button>`);
+      $("#btnSinConexion").addEventListener("click", () => sinConexion.guardar());
+      sinConexion.revisar();
+    } else $("#grupoSinConexion").hidden = true;
 
     $("#grupoPantalla").insertAdjacentHTML("beforeend", `
       <label class="campo">Tamaño de letra
@@ -1780,21 +1904,30 @@
   function registrarServiceWorker() {
     if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || location.hostname === "localhost")) return;
     navigator.serviceWorker.register("sw.js").then((reg) => {
+      const lista = (sw) => {
+        if (!sw || !navigator.serviceWorker.controller) return;
+        versionLista = sw;
+        ofrecerVersion();
+      };
+      lista(reg.waiting); // quedó descargada en una visita anterior
       reg.addEventListener("updatefound", () => {
         const nuevo = reg.installing;
-        if (!nuevo) return;
-        nuevo.addEventListener("statechange", () => {
-          if (nuevo.state === "installed" && navigator.serviceWorker.controller) {
-            avisar("Hay una versión nueva de la app.", { texto: "Actualizar", alPulsar: () => nuevo.postMessage("activar") });
-          }
-        });
+        if (nuevo) nuevo.addEventListener("statechange", () => { if (nuevo.state === "installed") lista(nuevo); });
+      });
+      // Instalada en el teléfono, la app puede pasar días sin recargarse: se busca al volver a ella
+      let revisado = Date.now();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible" || Date.now() - revisado < 60 * 60 * 1000) return;
+        revisado = Date.now();
+        reg.update().catch(() => {});
       });
     }).catch(() => {});
     // Recarga solo al cambiar de versión, no la primera vez que se instala
-    const habiaVersion = !!navigator.serviceWorker.controller;
+    let habiaVersion = !!navigator.serviceWorker.controller;
     let recargando = false;
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!habiaVersion || recargando) return;
+      if (!habiaVersion) { habiaVersion = true; return; }
+      if (recargando) return;
       recargando = true;
       location.reload();
     });
@@ -1828,15 +1961,30 @@
     $("#btnTema").addEventListener("click", alternarTema);
     $("#btnCompartir").addEventListener("click", compartir);
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && config.audio && !$("#rezo").hidden) voz.mantenerPantalla(true);
+      if (document.visibilityState !== "visible") return;
+      if (config.audio && !$("#rezo").hidden) voz.mantenerPantalla(true);
+      // En la portada, si ya es otro día, se renueva sin perder lo escrito ni lo elegido
+      if (!$("#inicio").hidden && new Date().toDateString() !== hoy.toDateString()) {
+        leerFormulario();
+        ponerAlDia();
+        renderInicio();
+      }
     });
+    window.addEventListener("popstate", () => {
+      if (!$("#rezo").hidden && !enSala() && !enHistorial()) volverAInicio(actual === pasos.length - 1);
+    });
+    // Si se recargó la página rezando, esa entrada del historial ya no corresponde a la pantalla
+    if (enHistorial()) try { history.replaceState(null, ""); } catch (e) { /* nada */ }
 
     document.addEventListener("keydown", (e) => {
-      if ($("#rezo").hidden) return;
+      if ($("#rezo").hidden || e.altKey || e.ctrlKey || e.metaKey) return; // Alt + ← es «atrás» del navegador
       const tag = (e.target.tagName || "").toLowerCase();
-      if (["input", "textarea", "select", "summary", "button", "a"].includes(tag)) return;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " " || e.key === "PageDown") { e.preventDefault(); siguiente(); }
-      if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); anterior(); }
+      if (["input", "textarea", "select"].includes(tag)) return;
+      // Las flechas ↑ ↓ quedan libres para bajar por el texto. Al empezar, el foco está en «Siguiente»:
+      // ahí la barra espaciadora ya pulsa el botón y no debe avanzar dos veces.
+      const enBoton = ["summary", "button", "a"].includes(tag);
+      if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !enBoton)) { e.preventDefault(); siguiente(); }
+      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); anterior(); }
     });
 
     // Deslizar en móviles

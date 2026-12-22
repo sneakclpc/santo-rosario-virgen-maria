@@ -1,0 +1,10 @@
+{
+  // Publicación en AWS Amplify desde este mismo repositorio (ver README, «Publicar en AWS Amplify»).
+  // La app no tiene dependencias: «build» solo copia a dist/ los archivos que se publican.
+  "name": "santo-rosario",
+  "deploy": {
+    "install": "node --version",
+    "build": "node tools/construir.js",
+    "output_directory": "dist"
+  }
+}

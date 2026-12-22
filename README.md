@@ -9,13 +9,14 @@ Sitio estático (HTML, CSS y JavaScript, sin dependencias) publicado con GitHub 
 - **Cada misterio** trae su cita bíblica con enlace a la Biblia de Navarra, una síntesis del pasaje, el fruto del misterio y una meditación, breve (un párrafo) o **profunda** (tres párrafos: contemplar la escena, el sentido del misterio y su aplicación a la vida).
 - **Oraciones opcionales:** Señor ábreme los labios, Acto de contrición, Credo, Oración de Fátima, jaculatoria, intenciones del Papa, Salve, Letanías Lauretanas, Bajo tu amparo, Consagración «Oh Señora mía», Acordaos, Bendita sea tu pureza, San Miguel y la oración final.
 - **Lectura en voz alta** con la voz del dispositivo, avance automático y pantalla siempre encendida.
-  - Las oraciones, los anuncios de los misterios, el inicio, el final y las Letanías suenan con voz natural grabada («Marisol», ElevenLabs a través de Higgsfield, modelo text2speech_v2): 56 audios MP3 mono de 64 kbps en `audio/voz/` (6,8 MB), que se descargan al rezar (no se guardan al instalar).
+  - Las oraciones, los anuncios de los misterios, el inicio, el final y las Letanías suenan con voz natural grabada («Marisol», ElevenLabs a través de Higgsfield, modelo text2speech_v2): 56 audios MP3 mono de 64 kbps en `audio/voz/` (6,8 MB). Se descargan al rezar y quedan guardados en el dispositivo.
   - Las lecturas bíblicas, las meditaciones y cualquier texto sin grabar se leen con la voz del dispositivo.
   - La app busca cada frase por su texto exacto (`js/voz-natural.js`, generado con `node tools/voz-natural.js manifiesto`). Si se cambia un texto en `js/data.js`, esa frase vuelve a la voz del dispositivo hasta grabarla de nuevo. `node tools/voz-natural.js lista` genera `tools/voz-natural-lista.json` con cada texto y su costo.
-  - Si un audio no carga (sin conexión), esa frase se lee con la voz del dispositivo.
+  - Si un audio no carga, o pasan unos 10 segundos sin avanzar por mala señal, esa frase se lee con la voz del dispositivo; al minuto se vuelve a intentar con la grabación.
 - **Rezar en grupo:** quien crea la sala comparte un código QR; los demás esperan hasta que empiece y luego todos ven la misma oración y la misma cuenta. El anfitrión puede pasar la guía a otra persona.
 - **Imagen de la Virgen según la fecha:** en las fiestas marianas la advocación del día, en los meses marianos la del mes y, el resto del año, la Milagrosa, con una nota de la fecha. Son obras reales de dominio público (no dibujos inventados); para añadir otra, agrega su entrada en `VIRGENES` y `CALENDARIO` (js/app.js) y la imagen en img/. Para probar: `?fecha=12-08` o `?mes=5`.
-- **Tamaño de letra** ajustable, **modo noche**, botón **Compartir**, uso con teclado (← →) y funcionamiento **sin conexión**.
+- **Tamaño de letra** ajustable, **modo noche**, botón **Compartir**, uso con teclado (← →) y botón «atrás» del teléfono.
+- **Sin conexión:** la app se abre y se reza sin internet. En «Oraciones, voz, letra y otras opciones» → **Sin conexión**, un botón guarda de una vez la voz natural y todas las imágenes (unos 8 MB).
 
 ## Probar en tu computadora
 
@@ -27,7 +28,19 @@ Luego abre http://localhost:8765
 
 ## Publicar cambios
 
-Cada `git push` a la rama `main` actualiza la página en uno o dos minutos. Cuando cambies archivos, sube también la versión de `CACHE` en [sw.js](sw.js): así los teléfonos ven el aviso «Hay una versión nueva».
+Cada `git push` a la rama `main` actualiza la página en uno o dos minutos. Cuando cambies archivos, sube también la versión de `CACHE` en [sw.js](sw.js): así los teléfonos ven el aviso «Hay una versión nueva». Si vuelves a grabar un audio con el mismo nombre, sube además el número de `MEDIOS`, porque las grabaciones guardadas no se vuelven a pedir.
+
+## Publicar en AWS Amplify
+
+El mismo repositorio sirve para los dos sitios: GitHub Pages publica la carpeta tal como está y Amplify usa [amplify.jsonc](amplify.jsonc), que ejecuta `node tools/construir.js` y publica `dist/` (solo los archivos de la app; falla si falta alguno).
+
+1. Entra en la [consola de Amplify](https://us-east-2.console.aws.amazon.com/amplifygen3/home) y elige **Deploy from GitHub**.
+2. Al instalar Amplify en GitHub marca **Only select repositories** y elige solo este repositorio.
+3. Rama `main`, **Root directory** `./`, y **Create and Deploy**. Los comandos de construcción salen de `amplify.jsonc`.
+4. **Salas en grupo:** la clave de Firebase solo acepta los dominios autorizados. En Google Cloud → **APIs y servicios → Credenciales → la clave → Restricciones de sitios web**, añade la dirección nueva (`https://<nombre>.amplify.app/*`). Sin este paso todo funciona menos «Rezar en grupo».
+5. Si la dirección nueva pasa a ser la principal, cámbiala en `canonical`, `og:url` y `og:image` de [index.html](index.html).
+
+En un sitio estático Amplify no permite cabeceras propias; la política de seguridad (CSP) sigue funcionando porque va dentro de `index.html`.
 
 ## Seguridad y privacidad
 
@@ -41,7 +54,8 @@ Cada `git push` a la rama `main` actualiza la página en uno o dos minutos. Cuan
 
 1. En un proyecto de Firebase, activa **Authentication → Anónimo** y crea una **Realtime Database**.
 2. Pega el contenido de [firebase/reglas.json](firebase/reglas.json) en **Realtime Database → Reglas** y publica.
-3. Escribe `apiKey` y `databaseURL` en [js/salas-config.js](js/salas-config.js) y añade el dominio de la base de datos a `connect-src` en la CSP de [index.html](index.html).
+3. Limita la clave a tus dominios en Google Cloud (**Credenciales → Restricciones de sitios web**).
+4. Escribe `apiKey` y `databaseURL` en [js/salas-config.js](js/salas-config.js) y añade el dominio de la base de datos a `connect-src` en la CSP de [index.html](index.html).
 
 Mientras `CONFIG_SALAS` sea `null`, la app funciona igual pero sin el apartado «Rezar en grupo».
 
@@ -58,6 +72,7 @@ El texto de la Biblia de Navarra tiene derechos de autor (EUNSA), así que la ap
 
 ## Imágenes
 
+- Vista previa al compartir (`img/compartir.jpg`): la estampa de la Medalla Milagrosa con el título.
 - Estampa «La Médaille Miraculeuse» (París, s. XIX), Museo MAS de Amberes, dominio público (CC0), vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Devotieprent_van_de_Mariaverschijning_aan_de_heilige_Catharina_Labour%C3%A9,_asset_j2gUPbEVOUc7W6dRpimjnimd.tif).
 - Imagen original de Nuestra Señora de Guadalupe (tilma, 1531), Basílica de Guadalupe, dominio público, vía [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1531_Nuestra_Se%C3%B1ora_de_Guadalupe_anagoria.jpg).
 
